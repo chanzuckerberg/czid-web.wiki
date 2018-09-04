@@ -1,5 +1,3 @@
-- Helpful info on ERCC counts
-
 The total input RNA (in picograms) for a sample can be estimated using ERCC spike-ins by:
 ```
 total_pg = ercc_pg / ercc_reads * total_reads
