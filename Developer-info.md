@@ -191,15 +191,12 @@ services:
     volumes:
       - .:/app:delegated
   resque:
-    build: .
     volumes:
       - .:/app:delegated
   resque_result_monitor:
-    build: .
     volumes:
       - .:/app:delegated
   resque_pipeline_monitor:
-    build: .
     volumes:
       - .:/app:delegated
 ```
