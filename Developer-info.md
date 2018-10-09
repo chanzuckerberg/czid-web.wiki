@@ -174,3 +174,42 @@ You can run ESLint for JSX linting checks. Uses our shared .eslintrc settings.
 
 - Disabled by default. Add param `?pp=enable` to enable or `?pp=disable` to disable for your session.
 - Also flamegraphs and memory profiling: https://github.com/MiniProfiler/rack-mini-profiler
+
+## Making your development environment fast
+
+Before you build, create file `docker-compose.override.yml` with these contents:
+```
+version: '3'
+services:
+  redis:
+    volumes:
+      - ./redis-data:/var/lib/redis/data:delegated
+  webtest:
+    volumes:
+      - .:/app:delegated
+  web:
+    volumes:
+      - .:/app:delegated
+  resque:
+    build: .
+    volumes:
+      - .:/app:delegated
+  resque_result_monitor:
+    build: .
+    volumes:
+      - .:/app:delegated
+  resque_pipeline_monitor:
+    build: .
+    volumes:
+      - .:/app:delegated
+```
+Then, edit `bin/setup` and comment out this line:
+```
+system! 'yarn install && ./node_modules/.bin/webpack --config webpack.config.dev.js'
+```
+Then, instead of running `npm start` as per the instructions above, do this AFTER you have run `bin/setup` (or otherwise run the `docker-compose up -d` step from `/bin/setup`).
+```
+docker-compose exec web bash
+nohup ./node_modules/.bin/webpack --config webpack.config.dev.js --watch &
+exit
+```
