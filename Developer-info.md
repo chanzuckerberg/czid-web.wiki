@@ -190,15 +190,6 @@ services:
   web:
     volumes:
       - .:/app:delegated
-  resque:
-    volumes:
-      - .:/app:delegated
-  resque_result_monitor:
-    volumes:
-      - .:/app:delegated
-  resque_pipeline_monitor:
-    volumes:
-      - .:/app:delegated
 ```
 Then, edit `bin/setup` and comment out this line:
 ```
