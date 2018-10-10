@@ -1,15 +1,27 @@
 ## Setup
 
-To get a local `development` instance running on a Mac OS X computer, just do:
+To get a local `development` instance running on a Mac OS X computer, first clone this repo.
+
+**Note**: If you are using SSH keys with Github, you will need to take the extra step of [authorizing them](https://wiki.czi.team/display/SI/Setup+GitHub+SSO) to work with CZI's single sign-on.
+
+Next, run the following command within the repo:
 ```
-    bin/setup
+$ bin/setup
 ```
+
+**Note (10/10/2018)**: Prior to running the above command, you may need to configure your AWS CLI. (See Below)
+
 Then run `npm start` in a separate shell and keep it running so frontend changes you make are picked up continuously.
 
 Then open `http://localhost:3000` in your browser.
 
 Everything you need to get started should be in `./bin/setup`.   If there's anything missing, please edit and submit a pull request.
 
+## Configuring your AWS CLI
+
+See instructions [here](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html)
+
+You will need to create an access token in the AWS Console, and then configure your AWS CLI. You should end up with `~/.aws/credentials` and `~/.aws/config`.
 
 ## User account logins
 
