@@ -16,9 +16,7 @@ Everything you need to get started should be in `./bin/setup`.   If there's anyt
 
 ## Configuring your AWS CLI
 
-See instructions [here](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html)
-
-You will need to create an access token in the AWS Console, and then configure your AWS CLI. You should end up with `~/.aws/credentials` and `~/.aws/config` files.
+See instructions [on the CZI Wiki](https://wiki.czi.team/display/SI/AWS+at+CZI)
 
 ## User account logins
 
