@@ -8,7 +8,7 @@ To get a local `development` instance running on a Mac OS X computer:
 1. Run `bin/setup` within the repo:  
 **Note (10/10/2018)**: Prior to running the above command, you may need to configure your AWS CLI. (See Below)
 
-1. Then run `npm start` in a separate shell and keep it running so frontend changes you make are picked up continuously.
+1. Then run `yarn start` in a separate shell and keep it running so frontend changes you make are picked up continuously.
 
 1. Then open `http://localhost:3000` in your browser.
 
@@ -26,12 +26,12 @@ Start your server with:
 docker-compose up -d
 
 # Compile and watch the front-end 
-npm start
+yarn start
 ```
 
 Note that the `web` Docker container pulls in the latest front-end and back-end code automatically.
 
-If there is a `package.json` update, you will need to re-run `npm start`.
+If there is a `package.json` update, you will need to re-run `yarn start`.
 
 If there is a `Gemfile` update, you may need to restart the web back-end with `docker-compose restart web`.
 
