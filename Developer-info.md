@@ -18,6 +18,23 @@ Everything you need to get started should be in `./bin/setup`.   If there's anyt
 
 See instructions [on the CZI Wiki](https://wiki.czi.team/display/SI/AWS+at+CZI)
 
+## Managing your local server
+
+Start your server with:
+```
+# Start the server
+docker-compose up -d
+
+# Compile and watch the front-end 
+npm start
+```
+
+Note that the `web` Docker container pulls in the latest front-end and back-end code automatically.
+
+If there is a `package.json` update, you will need to re-run `npm start`.
+
+If there is a `Gemfile` update, you may need to restart the web back-end with `docker-compose restart web`.
+
 ## User account logins
 
 In development environment, you can use the following credentials to login for all the non-read operations:
