@@ -146,6 +146,18 @@ Useful commands inside an interactive shell:
 
 Sometimes you may be prompted to run a migration or configuration command like `bin/rails db:migrate RAILS_ENV=development`. Make sure to run that inside an interactive shell for the appropriate environment.
 
+### Debugging Permission Denied when running `bin/shell staging`
+
+1. If you just restarted your computer, you may need to re-run:
+```
+eval “$(ssh-agent -s)”
+ssh-add  ~/.ssh/id_rsa
+ssh-agent idseq-staging.pem
+```
+
+2. Make sure your `.aws/config` file has the correct `role_arn` and `source_profile` in the `[default]` profile. The corresponding `source_profile` in your `.aws/configure` file should contain your AWS access id and access token.
+
+3. Lastly, it's possible that you may be using a particular version of OpenSSH `OpenSSH_7.8p1`, which is blocked. You may need to [upgrade it](https://timhilliard.com/blog/upgrading-openssh-client-mac-osx-using-homebrew/).
 
 ## DB backup/restore within and across environments
 
