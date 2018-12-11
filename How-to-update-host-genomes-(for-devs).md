@@ -1,8 +1,13 @@
 ## Index file generation
-- See https://github.com/chanzuckerberg/idseq-pipeline/blob/master/idseq_pipeline/cli.py  Run `idseq_pipeline host_indexing` command with the input fasta file. 
-- Example command: `INPUT_FASTA_S3=s3://idseq-database/host_filter/cat/2018-12-04-utc-1543964501-unixtime__2018-12-04-utc-1543964501-unixtime/GCA_000003115.1_catChrV17e_genomic.fa OUTPUT_PATH_S3=s3://idseq-database/host_filter/cat/2018-12-04-utc-1543964501-unixtime__2018-12-04-utc-1543964501-unixtime HOST_NAME=cat idseq_pipeline host_indexing`
-- Use the same datetime format (just set them both to the same datetime even though it represents 'source file time'__'generation time'). It'll upload STAR_genome.tar and bowtie2_genome.tar to the output path.
-- My recommendation is to run on the dagtest machine or a similar dev machine and monitor the execution with something like `screen`.
+- You'll most likely be given a `.fa` or `.fna` file. If you get an `.fna` file, you can safely rename it to `.fa`.
+- Upload the file to `s3://idseq-database/host_filter/cat/2018-12-04-utc-1543964501-unixtime__2018-12-04-utc-1543964501-unixtime/`. 
+    - The datetime format is ('source file time'__'generation time'). You can set them both to the same datetime if you're not sure.
+    - Also use the appropriate host name (i.e. `cat`)
+- You'll need to run `idseq_pipeline host_indexing` command with the input fasta file. See https://github.com/chanzuckerberg/idseq-pipeline/blob/master/idseq_pipeline/cli.py
+    - Example command: `INPUT_FASTA_S3=s3://idseq-database/host_filter/cat/2018-12-04-utc-1543964501-unixtime__2018-12-04-utc-1543964501-unixtime/GCA_000003115.1_catChrV17e_genomic.fa OUTPUT_PATH_S3=s3://idseq-database/host_filter/cat/2018-12-04-utc-1543964501-unixtime__2018-12-04-utc-1543964501-unixtime HOST_NAME=cat idseq_pipeline host_indexing`
+- It'll upload STAR_genome.tar and bowtie2_genome.tar to the output path. Can take a few minutes to an hour.
+- My recommendation is to run on the dagtest machine (`idseq-staging-dagtest`, a powerful sandbox machine meant for stuff like this) or a similar dev machine and monitor the execution with something like `screen`.
+#### Debugging
 - Example error: `EXITING because of FATAL PARAMETER ERROR: limitGenomeGenerateRAM=50000000000is too small for your genome. SOLUTION: please specify --limitGenomeGenerateRAM not less than 80391552384 and make that much RAM available`.
 - Solution: Hardcode `--limitGenomeGenerateRAM 80391552384` in `idseq_pipeline/commands/host_indexing_functions#make_star_index` locally and run again.
 
