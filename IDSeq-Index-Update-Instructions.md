@@ -1,5 +1,3 @@
-# IDSeq Index Update Instructions
-
 ## Overview
   IdSeq uses the curated NCBI datasets to build indexes and lookup tables to enable metagenomic analysis as part of the idseq pipeline. The following datasets are downloaded periodically from NCBI and a one-click index generation process is setup for periodical reference database updates.
    * [**nt.gz**](https://ftp.ncbi.nlm.nih.gov/blast/db/fasta/nt.gz): (NCBI curated nucleotide database): we use [gsnap](http://research-pub.gene.com/gmap/) to build/search the index from nt.
