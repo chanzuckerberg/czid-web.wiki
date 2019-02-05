@@ -85,3 +85,7 @@
 ## Bonus: Adding a New Host Genome
 
   `Coming soon`
+
+## Benchmarking
+
+  `Coming soon`
