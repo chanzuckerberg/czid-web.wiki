@@ -214,4 +214,4 @@ You can run ESLint for JSX linting checks. Uses our shared .eslintrc settings.
 
 ## Index Uopate
 
-- See (Index Update Instructions][https://github.com/chanzuckerberg/idseq-web/wiki/IDSeq-Index-Update-Instructions]
+- See  [Index Upate Instructions](https://github.com/chanzuckerberg/idseq-web/wiki/IDSeq-Index-Update-Instructions)
