@@ -210,3 +210,8 @@ You can run ESLint for JSX linting checks. Uses our shared .eslintrc settings.
 
 - Disabled by default. Add param `?pp=enable` to enable or `?pp=disable` to disable for your session.
 - Also flamegraphs and memory profiling: https://github.com/MiniProfiler/rack-mini-profiler
+
+
+## Index Uopate
+
+- See (Index Update Instructions][https://github.com/chanzuckerberg/idseq-web/wiki/IDSeq-Index-Update-Instructions]
