@@ -167,9 +167,9 @@ Note: `bin/clam` requires gems, so to run it locally, run this first: `bundle in
 
 1. Backup your local `development` DB into a local file:
 `docker-compose exec web mysqldump -h db -u root idseq_development | gzip -c > idseq_development.sql.gz`
-1. Backup cloud `staging` DB into a local file:
-`bin/clam staging 'mysqldump -h $RDS_ADDRESS -u $DB_USERNAME --password=$DB_PASSWORD idseq_staging | gzip -c' > idseq_staging.sql.gz`
-1. Overwrite your local `development` DB with data from given backup file:
+1. Backup cloud `staging` DB into a local file (takes ~5min):
+`bin/clam staging 'mysqldump -h $RDS_ADDRESS -u $DB_USERNAME --password=$DB_PASSWORD idseq_staging | gzip -c' > idseq_staging.sql.gz`. Note: the env variables will be filled in by the staging server.
+1. Overwrite your local `development` DB with data from given backup file (takes ~5min):
 `docker-compose run web "gzip -dc idseq_staging.sql.gz | mysql -h db -u root --database idseq_development"`
 1. Let RAILS know it's okay to use staging data locally.
 `docker-compose run web bin/rails db:environment:set RAILS_ENV=development`
