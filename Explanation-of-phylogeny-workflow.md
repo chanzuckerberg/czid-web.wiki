@@ -6,4 +6,3 @@ It is a peculiarity of the kSNP3 method that branch lengths only have relative m
 
 ### How are NCBI references chosen?
 For each sample, we recover the NCBI accession that had the most reads mapped to it during GSNAP alignment (within the chosen species/genus). We include that NCBI accession on the tree for context. In principle, one NCBI reference will be added per sample, but it is possible that multiple samples share the same top NCBI match.
-https://academic.oup.com/bioinformatics/article/31/17/2877/183216, https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0081760) and http://gensoft.pasteur.fr/docs/kSNP3/01/kSNP3.01%20User%20Guide%20.pdf). For context, the tree includes each sample's most frequently matched NCBI reference genome. Branch lengths are relative and should not be used for estimation of divergence times, only for estimation of tree topology."
