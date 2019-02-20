@@ -216,6 +216,10 @@ You can run ESLint for JSX linting checks. Uses our shared .eslintrc settings.
 - Also flamegraphs and memory profiling: https://github.com/MiniProfiler/rack-mini-profiler
 
 
-## Index Uopate
+## Index Update
 
-- See  [Index Upate Instructions](https://github.com/chanzuckerberg/idseq-web/wiki/IDSeq-Index-Update-Instructions)
+- See  [Index Update Instructions](https://github.com/chanzuckerberg/idseq-web/wiki/IDSeq-Index-Update-Instructions)
+
+## Adding a new ruby gem
+
+Add the line to `Gemfile`, then re-build the docker image with `docker-compose build web`.
