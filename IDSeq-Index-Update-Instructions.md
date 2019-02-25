@@ -85,7 +85,7 @@
 ## Bonus: Adding a New Host Genome
 
   * Use [host_genome.json](https://github.com/chanzuckerberg/idseq-dag/blob/master/examples/host_genome.json) as a template, change the relevant paths and run `idseq_dag --no-versioned-output host_genome.json` to generate new host genomes
-  * Go to idseq.net/host_genomes and add your new genome from there. 
+  * Go to [idseq.net/host_genomes](https://idseq.net/host_genomes) and add your new genome from there. 
   
 ## Benchmarking
 
