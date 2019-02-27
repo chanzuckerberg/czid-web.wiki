@@ -1,5 +1,5 @@
-- Q: Is there documentation somewhere for what IDseq calls a particular read a hit in NT - i.e. what percent identity and over how long of a stretch of sequence?
-- A: We don't set constraints on the percent identity or alignment lengths other than alignment_length > 0, -0.25 < percent_identity < 100.25 (https://github.com/chanzuckerberg/idseq-dag/blob/master/idseq_dag/util/m8.py#L388) on our own code. Upstream the m8 file is generated in the alignment stage by GSNAP. Our GSNAP command is:
+#### Q: Is there documentation somewhere for what IDseq calls a particular read a hit in NT - i.e. what percent identity and over how long of a stretch of sequence?
+A: We don't set constraints on the percent identity or alignment lengths other than alignment_length > 0, -0.25 < percent_identity < 100.25 (https://github.com/chanzuckerberg/idseq-dag/blob/master/idseq_dag/util/m8.py#L388) on our own code. Upstream the m8 file is generated in the alignment stage by GSNAP. Our GSNAP command is:
 
 `bin/gsnapl -A m8 --batch=0 --use-shared-memory=0 --gmap-mode=none --npaths=100 --ordered -t 36 --max-mismatches=40 -D {remote_index_dir} -d nt_k16`
 https://github.com/chanzuckerberg/idseq-dag/blob/master/idseq_dag/steps/run_alignment_remotely.py#L238
