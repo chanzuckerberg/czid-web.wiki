@@ -11,5 +11,5 @@ In the new assembly steps, we use spades and blast the contigs again:
 https://github.com/chanzuckerberg/idseq-dag/blob/master/idseq_dag/steps/run_assembly.py#L30
 
 and
-`"{blast_command} -query {assembled_contig} -db {blast_index_path} -out {blast_m8} -outfmt 6 -num_alignments 5 -num_threads 32"`
+`{blast_command} -query {assembled_contig} -db {blast_index_path} -out {blast_m8} -outfmt 6 -num_alignments 5 -num_threads 32`
 (https://github.com/chanzuckerberg/idseq-dag/blob/master/idseq_dag/steps/blast_contigs.py#L184)
