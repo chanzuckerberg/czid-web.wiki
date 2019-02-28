@@ -6,7 +6,7 @@ IDseq is a platform for investigating and exploring metagenomic sequencing data.
 - Building an interactive React component to map sample coordinates/locations.
 - Building chat, user sharing, or user reaction features into our frontend (Rails/Devise/React).
 - Experimenting with antimicrobial resistance bioinformatics tools on our pipeline data.
-- Semi-supervised/supervised learning to improve models of pathogen identification across our sample sets.
+- Semi-supervised learning to improve models of pathogen detection across our sample sets.
 - Exploring our public data sets of samples and deriving new insights.
 - Prototyping a faster lightweight version of the pipeline with different tools and curated databases.
 - Prototype an Illumina BaseSpace app integration for IDseq.
