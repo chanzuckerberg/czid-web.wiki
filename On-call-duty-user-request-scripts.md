@@ -76,3 +76,29 @@ Sample.where(project: Project.find_by(name: project_name)).reverse_each do |samp
   tmp.unlink
 end
 ```
+
+### How to rename files from pipeline run ids -> sample names from a phylo_tree.json
+```
+import json
+f = open("phylo_tree (3).json")
+a = f.read()
+b = json.loads(a)
+c = list(b["targets"].values())
+flat_list = [item for sublist in c for item in sublist]
+d = flat_list
+
+import os
+e = set(os.listdir("your/folder"))
+for f in d:
+  if f not in e:
+    print(f)
+
+mapping = b["steps"][100]["additional_attributes"]["sample_names_by_run_ids"]
+
+# Renaming the files
+for filename in os.listdir("."):
+  key = filename.replace(".fasta", "")
+  if key in mapping:
+    os.rename(filename, mapping[key] + ".fasta")
+    #print(mapping[key] + ".fasta")
+```
