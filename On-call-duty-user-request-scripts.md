@@ -102,3 +102,11 @@ for filename in os.listdir("."):
     os.rename(filename, mapping[key] + ".fasta")
     #print(mapping[key] + ".fasta")
 ```
+
+### How to recursively change object permissions
+```
+for f in `AWS_ACCESS_KEY_ID=your_id AWS_SECRET_ACCESS_KEY=your_key aws s3 ls s3://bucket/contigs/ --recursive | grep contigs_summary.csv | tr -s ' ' | cut -d ' ' -f4`
+do
+  aws s3api put-object-acl --bucket bucket --key $f --acl bucket-owner-full-control
+done
+```
