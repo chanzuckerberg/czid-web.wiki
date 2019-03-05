@@ -15,3 +15,64 @@ Sample.where(project_id: 1).each do |sample|
   end
 end
 ```
+
+#### Second example
+```
+Client = Aws::S3::Client.new
+["2019mBAL-VAP", "VAP-2017-NEB", "VAP"].each do |project_name|
+  Sample.where(project: Project.find_by(name: project_name)).each do |sample|
+    dst = "s3://bucket/contigs_summaries/#{sample.project.name}/#{sample.name.tr(" ", "_")}_contigs_summary.csv"
+    stdout, stderr, status = Open3.capture3("AWS_ACCESS_KEY_ID=your_id AWS_SECRET_ACCESS_KEY=your_key aws s3 ls #{dst}")
+    if status.exitstatus == 0
+      puts "SKIP: " + sample.name
+      next
+    end
+
+    begin
+      local_file = sample.pipeline_runs[0].generate_contig_mapping_table
+    rescue => e
+      puts "ERROR: " + sample.name
+      next
+    end
+
+    tmp = Tempfile.new
+    tmp.write(File.read(local_file))
+    tmp.close
+    File.delete(local_file) if File.exist?(local_file)
+    puts Open3.capture3("AWS_ACCESS_KEY_ID=your_id AWS_SECRET_ACCESS_KEY=your_key aws s3 cp #{tmp.path.to_s} #{dst}")
+    tmp.unlink
+  end
+end
+```
+
+### How to batch download contigs fastas and put them in another account
+```
+Client = Aws::S3::Client.new
+project_name = "2019mBAL-VAP"
+Sample.where(project: Project.find_by(name: project_name)).reverse_each do |sample|
+  dst = "s3://bucket/contigs/#{sample.project.name}/#{sample.name.tr(" ", "_")}.fasta"
+  stdout, stderr, status = Open3.capture3("AWS_ACCESS_KEY_ID=your_id AWS_SECRET_ACCESS_KEY=your_key aws s3 ls #{dst}")
+  if status.exitstatus == 0
+    puts "SKIP: " + sample.name
+    next
+  end
+
+  begin
+    src = sample.pipeline_runs[0].contigs_fasta_s3_path
+    uri_parts = src.split("/", 4)
+    bucket = uri_parts[2]
+    key = uri_parts[3]
+    resp = Client.get_object(bucket: bucket, key: key)
+  rescue => e
+    puts "ERROR: "
+    puts src
+    next
+  end
+
+  tmp = Tempfile.new
+  tmp.write(resp.body.read)
+  tmp.close
+  puts Open3.capture3("AWS_ACCESS_KEY_ID=your_id AWS_SECRET_ACCESS_KEY=your_key aws s3 cp #{tmp.path.to_s} #{dst}")
+  tmp.unlink
+end
+```
