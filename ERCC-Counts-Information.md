@@ -8,3 +8,7 @@ The ERCC reads and total reads are all displayed in "Details" tab in the browser
 grep "^ERCC" reads_per_gene.star.tab | awk '{sum += $2} END {print 2*sum}'
 ```
 That is, filter to all rows starting with "ERCC", sum the second column, then multiply by 2.
+
+#### How does a user view the raw data about the ERCC results?
+
+Please ask IDseq support for the gene counts for the project. This includes the ERCC information.
