@@ -64,10 +64,10 @@
 
   * The accession2taxid lookup table is generated on all the accession2taxid files under `s3://idseq-database/ncbi-sources/<DATESTAMP>/accession2taxid/` through  [a cloud_init script](https://github.com/chanzuckerberg/idseq-infra/blob/master/terraform/envs/staging/index-accessions/templates/cloud_init.sh.tpl). It could be kicked off as part of the [submit_idseq_update_jobs](https://us-west-2.console.aws.amazon.com/lambda/home?region=us-west-2#/functions/submit_idseq_update_jobs?tab=graph) lambda function mentioned above.
   * A number of critical files will be generated through this step including
-    * `s3://idseq-database/alignment_data/<DATESTAMP>/accession2taxid.db`: accession to taxid lookup table
-    * `s3://idseq-database/alignment_data/<DATESTAMP>/taxid2wgs_accession.db`: taxon to list of whole genome accessions
-    * `s3://idseq-database/alignment_data/<DATESTAMP>/nr_loc.db`: accession to seqeunce location info in nr
-    * `s3://idseq-database/alignment_data/<DATESTAMP>/nt_loc.db`: accession to seqeunce location info in nt
+    * `s3://idseq-database/alignment_data/<DATESTAMP>/accession2taxid.sqlite3`: accession to taxid lookup table
+    * `s3://idseq-database/alignment_data/<DATESTAMP>/taxid2wgs_accession.sqlite3`: taxon to list of whole genome accessions
+    * `s3://idseq-database/alignment_data/<DATESTAMP>/nr_loc.sqlite3`: accession to seqeunce location info in nr
+    * `s3://idseq-database/alignment_data/<DATESTAMP>/nt_loc.sqlite3`: accession to seqeunce location info in nt
 
 
 ### Build Taxonomy and Lineage Database
