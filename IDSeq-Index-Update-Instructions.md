@@ -74,7 +74,7 @@
 
   * The index is built with gsnap on taxdump.tar.gz  through [a cloud_init script](https://github.com/chanzuckerberg/idseq-infra/blob/master/terraform/envs/staging/index-index-lineages/templates/cloud_init.sh.tpl). It could be kicked off as part of the [submit_idseq_update_jobs](https://us-west-2.console.aws.amazon.com/lambda/home?region=us-west-2#/functions/submit_idseq_update_jobs?tab=graph) lambda function mentioned above.
   * A number of critical files will be generated including
-    * `s3://idseq-database/taxonomy/<DATESTAMP>/taxid-lineages.db`: taxon to lineage lookup table
+    * `s3://idseq-database/taxonomy/<DATESTAMP>/taxid-lineages.sqlite3`: taxon to lineage lookup table
     * `s3://idseq-database/taxonomy/<DATESTAMP>/deuterostome_taxids.txt`: deuterostome list
     * `s3://idseq-database/taxonomy/<DATESTAMP>/taxid-lineages.csv.gz: lineage csv used for idseq-web taxon_lineage table
 
