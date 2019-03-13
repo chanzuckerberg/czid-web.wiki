@@ -230,3 +230,12 @@ You can run ESLint for JSX linting checks. Uses our shared .eslintrc settings.
 ## Adding a new ruby gem
 
 Add the line to `Gemfile`, then re-build the docker image with `docker-compose build web`.
+
+## How to update a gem that's only in Gemfile.lock
+
+- Add the version restriction you want to the Gemfile explicitly. Example: `gem "actionview", ">= 5.1.6.2"`
+- Run `bundle update actionview` and view conflicts (Example: Consul has a set actionview version).
+- Run `bundle update actionview consul` to update multiple gems at once and resolve conflicts (if possible)
+- Rebuild the container `docker-compose build web`
+- Test that the container works
+- Put up a pull request
