@@ -239,3 +239,5 @@ Add the line to `Gemfile`, then re-build the docker image with `docker-compose b
 - Rebuild the container `docker-compose build web`
 - Test that the container works
 - Put up a pull request
+
+- Or try using a tool like `bundler-stats` https://olivierlacan.com/posts/why-wont-bundle-update/ https://stackoverflow.com/questions/11159282/why-is-gem-still-outdated-after-bundle-update
