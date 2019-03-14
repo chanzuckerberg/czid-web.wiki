@@ -40,7 +40,7 @@ metadata["rows"].each |row|
 end
 ```
 
-### Caveat 2: A SQL query will run whenever you call "where"
+### Caveat 2: Calling "where" inside loops.
 
 Take a look at this code:
 ```
@@ -50,7 +50,7 @@ Sample.where(id: [1,2,3]).includes(host_genome: [:metadata_fields])
 
 All of the necessary data to figure out which `metadata_fields` have `is_required: 0` has already been fetched by the time you get to the `map` block.
 
-Nevertheless, because you called `where`, **this will make another X SQL queries**.
+Nevertheless, because you called `where` inside the loop, **this will make another X SQL queries**. Rails is not smart enough to realize that the data has already been fetched.
 
 To avoid this, use select instead:
 ```
