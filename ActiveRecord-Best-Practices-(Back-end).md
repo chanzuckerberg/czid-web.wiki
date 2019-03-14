@@ -17,7 +17,7 @@ The bulk `includes` query **doesn't actually run** until you call something like
 Thus, if you do 
 ```
 host_genomes = HostGenome.where(name: unique_names)
-      .includes(:metadata_fields, :required_metadata_fields)
+      .includes(:metadata_fields)
 ```
 
 and then
@@ -33,7 +33,7 @@ end
 To fix this, one approach is to convert to an array, which forces the query to resolve:
 ```
 host_genomes = HostGenome.where(name: unique_names)
-      .includes(:metadata_fields, :required_metadata_fields).to_a
+      .includes(:metadata_fields).to_a
 
 metadata["rows"].each |row|
  host_genome = host_genomes.select { |host_genome| host_genome.name == row[host_genome_index]}.first
