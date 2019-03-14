@@ -1,4 +1,4 @@
-### Use `includes` to avoid tons of extra queries in loops.
+## Use `includes` to avoid tons of extra queries in loops.
 *[Documentation](https://apidock.com/rails/ActiveRecord/QueryMethods/includes) for includes.
 Also see [Eager Loading of Associations](https://api.rubyonrails.org/classes/ActiveRecord/Associations/ClassMethods.html)*
 
