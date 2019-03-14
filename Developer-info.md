@@ -219,9 +219,7 @@ You can run ESLint for JSX linting checks. Uses our shared .eslintrc settings.
 
 ## Profiler
 
-- Disabled by default. Add param `?pp=enable` to enable or `?pp=disable` to disable for your session.
-- Also flamegraphs and memory profiling: https://github.com/MiniProfiler/rack-mini-profiler
-
+- Go to: https://github.com/chanzuckerberg/idseq-web/wiki/Profiling-and-performance-optimization
 
 ## Index Update
 
