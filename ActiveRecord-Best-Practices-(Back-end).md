@@ -11,8 +11,8 @@ Each `Metadatum` has one `MetadataField`.
 **GOOD**: `metadata.includes(:metadata_field).map(&:metadata_field)`
   * This also makes a single query for all the metadata_fields.
 
-### Important gotcha
-The bulk `includes` query **doesn't actually run** until you call something like `.map` or `.each`.
+### Caveat 1: "includes" query doesn't actually run until you force resolution 
+The compound `includes` query **doesn't actually run** until you ask for objects, via a method like `.map`, `.each`, or `.first`.
 
 Thus, if you do 
 ```
@@ -38,4 +38,22 @@ host_genomes = HostGenome.where(name: unique_names)
 metadata["rows"].each |row|
  host_genome = host_genomes.select { |host_genome| host_genome.name == row[host_genome_index]}.first
 end
+```
+
+### Caveat 2: A SQL query will run whenever you call "where"
+
+Take a look at this code:
+```
+Sample.where(id: [1,2,3]).includes(host_genome: [:metadata_fields])
+  .map{ |sample| sample.host_genome.metadata_fields.where(is_required: 0) }
+```
+
+All of the necessary data to figure out which `metadata_fields` have `is_required: 0` has already been fetched by the time you get to the `map` block.
+
+Nevertheless, because you called `where`, **this will make another X SQL queries**.
+
+To avoid this, use select instead:
+```
+Sample.where(id: [1,2,3]).includes(host_genome: [:metadata_fields])
+  .map{ |sample| sample.host_genome.metadata_fields.select { |x| x.is_required == 0 } }
 ```
