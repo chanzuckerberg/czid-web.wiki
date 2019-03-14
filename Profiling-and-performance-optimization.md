@@ -1,0 +1,2 @@
+- Disabled by default. Add param `?pp=enable` to enable or `?pp=disable` to disable for your session.
+- Also flamegraphs and memory profiling: https://github.com/MiniProfiler/rack-mini-profiler
