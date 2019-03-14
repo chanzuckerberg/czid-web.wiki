@@ -1,15 +1,15 @@
 ## Use `includes` to avoid tons of extra queries in loops.
+
 *[Documentation](https://apidock.com/rails/ActiveRecord/QueryMethods/includes) for includes.
 Also see [Eager Loading of Associations](https://api.rubyonrails.org/classes/ActiveRecord/Associations/ClassMethods.html)*
 
-In the following examples, there is a one-to-many relationship between `MetadataField` and `Metadatum`.
-Each `Metadatum` has one `MetadataField`.
+`includes` basically creates a complex `join` query to prefetch data in bulk.
 
 **BAD**: `metadata.map(&:metadata_field)` 
-  * This makes a separate query (i.e. `SELECT 'metadata_fields'.* FROM 'metadata_fields' WHERE 'metadata_fields'.'id' = 23`) for each metadata_field.
+  * This makes a separate call to the `metadata_fields` table for each metadatum object.
 
 **GOOD**: `metadata.includes(:metadata_field).map(&:metadata_field)`
-  * This also makes a single query for all the metadata_fields.
+  * This also makes a single query to fetch all the metadata_fields.
 
 ### Caveat 1: "includes" query doesn't actually run until you force resolution 
 The compound `includes` query **doesn't actually run** until you ask for objects, via a method like `.map`, `.each`, or `.first`.
