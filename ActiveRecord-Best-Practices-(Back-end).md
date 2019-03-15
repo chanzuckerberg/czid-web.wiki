@@ -57,3 +57,25 @@ To avoid this, use select instead:
 Sample.where(id: [1,2,3]).includes(host_genome: [:metadata_fields])
   .map{ |sample| sample.host_genome.metadata_fields.select { |x| x.is_required == 0 } }
 ```
+
+## Use `activerecord-import` for bulk creates and updates.
+
+If you just use the base ActiveRecord methods, every single insert requires a separate SQL call. If you need to insert thousands of items, this can take a lot of time.
+
+You can use `activerecord-import` to do bulk creates and updates.
+
+Example:
+```
+metadata_to_save = [] # Put all non-saved Metadatum objects in this array.
+
+# Keys to update if an existing record is found (based on id)
+update_keys = [:raw_value, :string_validated_value, :number_validated_value, :date_validated_value]
+
+# Also perform Rails model validation.
+results = Metadatum.import metadata_to_save, validate: true, on_duplicate_key_update: update_keys
+
+# Errors for failed instances.
+results.failed_instances.each do |model|
+  errors.push(model.errors.full_messages[0])
+end
+```
