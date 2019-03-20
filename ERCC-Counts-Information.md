@@ -12,3 +12,7 @@ That is, filter to all rows starting with "ERCC", sum the second column, then mu
 #### How does a user view the raw data about the ERCC results?
 
 Please ask IDseq support for the gene counts for the project. This includes the ERCC information.
+
+#### What is the best way to get a table of ERCC counts for all samples in a project?
+
+ERCC counts are in the project sample table, column total_ercc_reads.
