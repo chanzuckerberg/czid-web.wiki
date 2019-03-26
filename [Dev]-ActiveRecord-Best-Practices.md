@@ -58,6 +58,9 @@ Sample.where(id: [1,2,3]).includes(host_genome: [:metadata_fields])
   .map{ |sample| sample.host_genome.metadata_fields.select { |x| x.is_required == 0 } }
 ```
 
+### Caveat 3: Complex access-controlled queries with `joins` may create a new scope and break ordering
+- Example of a bug we had: In SamplesHelper#format_samples, we added a samples.includes(:pipeline_runs, :host_genome, :project, :input_files, :user). In Sample.rb we have `has_many :pipeline_runs, -> { order(created_at: :desc) }` and also in `sample.viewable` a `joins(:project)` and all of these were stacked on top of each other. So the combination of all of these seemed to create a new scope that didn't have the ordering applied. Removing the `includes` fixed the issue, and setting the viewable to `all` would also fix the issue but we decided to make an explicit first_pipeline_run function.
+
 ## Use `activerecord-import` for bulk creates and updates.
 
 If you just use the base ActiveRecord methods, every single insert requires a separate SQL call. If you need to insert thousands of items, this can take a lot of time.
