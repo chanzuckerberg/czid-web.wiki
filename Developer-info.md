@@ -3,7 +3,7 @@
 To get a local `development` instance running on a Mac OS X computer:
 
 1. Clone this repo.  
-**Note**: If you are using SSH keys with Github, you will need to take the extra step of [authorizing them](https://wiki.czi.team/display/SI/Setup+GitHub+SSO) to work with CZI's single sign-on.`
+**Note**: If you are using SSH keys with Github, you will need to take the extra step of [authorizing them](https://wiki.czi.team/x/GIOB) to work with CZI's single sign-on.`
 
 1. Run `bin/setup` within the repo:  
 **Note (10/10/2018)**: Prior to running the above command, you may need to configure your AWS CLI. (See Below)
