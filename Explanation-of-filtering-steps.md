@@ -7,13 +7,14 @@ The sequence of steps that we call "host filtering" is as follows:
 (4) CD-HIT-DUP to collapse duplicate reads
 (5) LZW complexity filter
 (6) Bowtie2 to filter out host
-(7) subsampling to 1 million fragments (reads/read-pairs) if > 1M remain after step (5)
-(8) GSNAP to filter out host
+(7) STAR to filter out human [if and only if host was not human]
+(8) bowtie2 to filter out human [if and only if host was not human]
+(9) subsampling to 1 million fragments (reads/read-pairs) if > 1M remain after step (5)
+(10) GSNAP to filter out human
 
 - The "Passed QC" percentage exclusively refers to steps (2) & (3). It is the percentage of reads going into Trimmomatic that made it past PriceSeq.
 
-- The "Non-host reads" percentage is a misnomer. It refers to the fraction of reads that came out of step (8) compared to what went in at step (1). For example, any reads that got collapsed as duplicates will look as if they had been removed during "host filtering", *even though they DIDN'T map to the host genome*.
-Same for anything that got weeded out in the LZW filter steps.
+- The "Passed Filters" percentage refers to the fraction of reads that came out of step (10) compared to what went in at step (1). For example, any reads that got collapsed as duplicates will reduce the Passed Filters percentage.
 
 - If no reads pass step (5), step (5) will be retried with a relaxed threshold.
 
