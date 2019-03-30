@@ -159,7 +159,7 @@ Sometimes you may be prompted to run a migration or configuration command like `
 
 1. If you just restarted your computer, you may need to re-run:
 ```
-eval “$(ssh-agent -s)”
+eval "$(ssh-agent -s)"
 ssh-add  ~/.ssh/id_rsa
 ssh-agent idseq-staging.pem
 ```
