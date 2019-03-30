@@ -47,7 +47,7 @@ In development environment, you can use the following credentials to login for a
 After you deploy the code, you will have to log into the rails console into the cluster and create a user credential as follows:
 
 ```
-idseq-web yf$ bin/shell <cluster> "rails c"
+idseq-web yf$ docker-compose run web "rails c"
 Running via Spring preloader in process 2608
 Loading staging environment (Rails 5.1.4)
 irb(main):001:0> User.create(email: 'your@email.com', password: 'yourpass', password_confirmation: 'yourpass', authentication_token: 'your_auth_token')
