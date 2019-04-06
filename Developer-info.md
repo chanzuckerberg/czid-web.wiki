@@ -79,7 +79,6 @@ And last but not least, the `div` with id `demo_component` was passed as a third
 
 For setting up the test database:
 ```
-docker-compose run web "RAILS_ENV=test rake db:seed"
 docker-compose run web "RAILS_ENV=test rake db:drop db:create db:migrate db:seed"
 ```
 
