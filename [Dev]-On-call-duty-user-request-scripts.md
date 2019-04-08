@@ -110,3 +110,14 @@ do
   aws s3api put-object-acl --bucket bucket --key $f --acl bucket-owner-full-control
 done
 ```
+
+### How to send a manual password reset link
+```
+user = User.find_by(email: "their_email@email.com")
+raw, enc = Devise.token_generator.generate(User, :reset_password_token)
+user.reset_password_token   = enc
+user.reset_password_sent_at = Time.now.utc
+user.save(validate: false)
+
+Send them this link: https://idseq.net/users/password/edit?reset_password_token=put_raw_here
+```
