@@ -127,7 +127,7 @@ private branch.   There should be no shared development branches other than
 master (or else the process needs to be updated to treat those the same way
 as master is treated).
 
-Add `czi-biohub-eng` as a PR reviewer to request all members of the team. 
+Add `czi-idseq-eng` as a PR reviewer to request all members of the team. 
 
 
 ## Environments
