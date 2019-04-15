@@ -190,9 +190,12 @@ Note: `bin/clam` requires gems, so to run it locally, run this first: `bundle in
 
 ## Deployment
 
-1. decide what docker tag you want to deploy (see https://hub.docker.com/r/chanzuckerberg/idseq-web/tags/). Do not use "branch-master", which is not always what you think it is; choose one that start with "sha-" and make sure the number is the commit you mean to deploy.
-1. `bundle exec bin/deploy ENV TAG`
-
+1. Decide what Docker tag you want to deploy (see https://hub.docker.com/r/chanzuckerberg/idseq-web/tags/). Do not use "branch-master", which is not always what you think it is; choose one that start with "sha-" and make sure the number is the commit you mean to deploy. Travis CI builds a Docker image for every branch continuously at the end of its script.
+1. For staging, post in the Slack channel that you are planning on deploying if no objections.
+1. Run `bin/deploy ENV TAG` or `bundle exec bin/deploy ENV TAG`. Example: `bin/deploy staging sha-b3fbda78`
+1. After deploying to staging, the script should post a list of changes in Slack. Otherwise run a command like `git log --pretty=format:\"%h %ad | %s%d [%an]\" --graph --date=short` and post the changes yourself. Ask people to test the changes.
+1. When you're ready to deploy to prod, verify that no samples are currently uploading from S3 in IDseq (as a deploy would interrupt them). Post in Slack that you will deploy if no objections. Then run `bin/deploy prod {tag}` and monitor the deploy.
+1. When the deploy finishes, verify your changes in prod.
 
 ## Submit a sample
 
