@@ -225,7 +225,7 @@ e) it seems idseq-web project hosts multiple components (pipeline-monitor, resul
 
 ## Submit a sample
 
-1. Make sure your AWS CLI is properly configured. i.e. `~/.aws/credentials` and `~/.aws/config` are setup correctly (you may need to follow site-specific instructions for how to do that).
+1. Make sure your AWS CLI is properly configured. i.e. `~/.aws/credentials` and `~/.aws/config` are setup correctly (you may need to follow site-specific instructions for how to do that). Log into your idseq account and follow instructions from this [page](https://idseq.net/cli_user_instructions)
 1. `pip install git+https://github.com/chanzuckerberg/idseq-cli.git`
 1. `idseq -t idseq1234 -p 'Awesome Project' -s test2 -u localhost:3000 -e fake@example.com --r1 <fastq1.gz> --r2 <fastq2.gz>`
 
