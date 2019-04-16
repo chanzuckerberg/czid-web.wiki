@@ -197,6 +197,32 @@ Note: `bin/clam` requires gems, so to run it locally, run this first: `bundle in
 1. When you're ready to deploy to prod, verify that no samples are currently uploading from S3 in IDseq (as a deploy would interrupt them). Post in Slack that you will deploy if no objections. Then run `bin/deploy prod {tag}` and monitor the deploy.
 1. When the deploy finishes, verify your changes in prod.
 
+### Deployment Q.A.
+a) is it safe to deploy the idseq-web anytime?
+
+> In terms of code, we develop under the assumption that idseq-web master should always be safe to deploy. Before deploying, we broadcast in #proj-idseq slack channel.
+
+b) Do we have anything that needs to be checked first (ex: samples being processed in the pipeline)?
+
+> Yes! Only blocker is that no sample should be uploading when we deploy. That’s the `WAITING` state in the UI (https://idseq.net/home - You can filter `Status` column by `IN PROGRESS` and check if there is something in `WAITING` state). Uploads might would get interrupted during deploy and there is no way to recover the data.
+
+c.1) I noticed it asks to "submit a sample", is there any ""sample" sample" that we should be using for consistency? c.2) I also heard once we cannot have two samples with the same name. Do we need to rename the test sample randomly before uploading it?
+
+> c.1 -> We often use the water sample I shared yesterday as a test. That’s a fairly easy test because it’s a small sample. If it’s an actual pipeline change, you may want to talk to @jsheu who has a more extensive list of test samples of varying sizes, e.g. if you want to test performance.
+
+> c.1 -> The "Submit a sample" part is actually the next section! not the deploy instructions. There is also Boris benchmark sample that automatically runs every push or day at least
+
+> c.2 -> No it will automatically get a _2 or more appended to the end but you might want to provide a dated name
+
+d) What are the steps to check if the submitted sample worked as expected?
+
+> It shows as COMPLETE rather than FAILED, within the typical timeframe expected for a sample of that size (e.g. 1 hour for the water sample).
+
+e) it seems idseq-web project hosts multiple components (pipeline-monitor, result_monitor, web interface, web server). Do all these components get updated at once?
+> Yes. You can check the deploy script under idseq-web/bin/deploy
+
+> Yes all the replacements scale up first and then the deployment switches over
+
 ## Submit a sample
 
 1. Make sure your AWS CLI is properly configured. i.e. `~/.aws/credentials` and `~/.aws/config` are setup correctly (you may need to follow site-specific instructions for how to do that).
