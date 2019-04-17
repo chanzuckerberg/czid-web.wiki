@@ -15,10 +15,10 @@
 - Example error: `EXITING because of FATAL PARAMETER ERROR: limitGenomeGenerateRAM=50000000000is too small for your genome. SOLUTION: please specify --limitGenomeGenerateRAM not less than 80391552384 and make that much RAM available`.
 - Solution: Hardcode `--limitGenomeGenerateRAM 80391552384` in `idseq_pipeline/commands/host_indexing_functions#make_star_index` locally and run again.
 
-## Usage update
-- Do something like HostGenome.find_by_name("Mouse") and update s3_star_index_path and s3_bowtie2_index_path to the new paths.
-- For new HostGenomes you should probably put it into a migration file and will also need to set default_background_id and sample_memory (60000 by default).
-- Start on staging first and do some test runs.
+## Web app update
+- For new HostGenomes: make a migration that adds a new HostGenome record. Template here: https://github.com/chanzuckerberg/idseq-web/pull/2157
+- For existing HostGenomes that you are just updating: write a migration that does something like HostGenome.find_by_name("Mouse") and updates s3_star_index_path and s3_bowtie2_index_path to the new paths.
+- Start on local dev or staging first and do some test runs.
 - When a new HostGenome is created, default metadata fields will be added automatically. Do `HostGenome.find_by(name: "{YOUR_HOST_GENOME_NAME}").metadata_fields.pluck(:name)` and verify that metadata fields were added correctly.
   - (Uncommon) Remove any metadata fields such as "host_age", "diseases_and_conditions", or "host_sex" that don't make sense for your host.
 - Verify things are working!
