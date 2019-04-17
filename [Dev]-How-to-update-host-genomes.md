@@ -19,4 +19,11 @@
 - Do something like HostGenome.find_by_name("Mouse") and update s3_star_index_path and s3_bowtie2_index_path to the new paths.
 - For new HostGenomes you should probably put it into a migration file and will also need to set default_background_id and sample_memory (60000 by default).
 - Start on staging first and do some test runs.
+- When a new HostGenome is created, default metadata fields will be added automatically. Do `HostGenome.find_by(name: "{YOUR_HOST_GENOME_NAME}").metadata_fields.pluck(:name)` and verify that metadata fields were added correctly.
+  - (Uncommon) Remove any metadata fields such as "host_age", "diseases_and_conditions", or "host_sex" that don't make sense for your host.
 - Verify things are working!
+
+## Verification steps
+- Go to samples/upload. Pick a project and upload some test input files.
+- In step 2 (Upload Metadata), verify that your Host Genome can be selected from the dropdown.
+- When your Host Genome is selected, verify that input fields show up for the required metadata fields. This confirms that metadata fields were properly added to your host genome.
