@@ -82,11 +82,6 @@
 
   The [submit_idseq_update_jobs](https://us-west-2.console.aws.amazon.com/lambda/home?region=us-west-2#/functions/submit_idseq_update_jobs?tab=graph) lambda function mentioned above will kick off indexing jobs through a cloud init script but it doesn't have a way to terminate the instance once the index is generated. We therefore setup a **cleanup** lambda function [cleanup_index_asg](https://us-west-2.console.aws.amazon.com/lambda/home?region=us-west-2#/functions/cleanup_index_asg?tab=graph) that runs once an hour to scale down instances who are finished with its indexing step.
 
-## Bonus: Adding a New Host Genome
-
-  * Use [host_genome.json](https://github.com/chanzuckerberg/idseq-dag/blob/master/examples/host_genome.json) as a template, change the relevant paths and run `idseq_dag --no-versioned-output host_genome.json` to generate new host genomes
-  * Go to [idseq.net/host_genomes](https://idseq.net/host_genomes) and add your new genome from there. 
-  
 ## Benchmarking
 
   `Coming soon`
