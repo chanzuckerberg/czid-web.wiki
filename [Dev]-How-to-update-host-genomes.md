@@ -1,6 +1,7 @@
 ## Index file generation
 - The process starts with a FASTA file (extension `.fa` / `.fna` / `.fasta`). A user may provide it or you may need to download it from GenBank / RefSeq.
 - Upload the file to `s3://idseq-database/host_filter/carp/2019-04-17/` or similar depending on the name of your host genome and the date you're generating it.
+- Copy `ERCC.fasta` and `ERCC.gtf` from `s3://idseq-database/host_filter/ercc/<most-recent-timestamp>/` folder to your host_filter folder (e.g. `s3://idseq-database/host_filter/carp/2019-04-17/`)
 - Use [host_genome.json](https://github.com/chanzuckerberg/idseq-dag/blob/master/examples/host_genome.json) as a template, change the relevant paths and run `idseq_dag --no-versioned-output host_genome.json` to generate new host genome index files.
   
 ## Web app update
