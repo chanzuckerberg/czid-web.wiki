@@ -16,7 +16,7 @@
 - Go to samples/upload. Pick a project and upload some test input files.
 - In step 2 (Upload Metadata), verify that your Host Genome can be selected from the dropdown.
 - When your Host Genome is selected, verify that input fields show up for the required metadata fields. This confirms that metadata fields were properly added to your host genome.
-- Verify that your sample run completes successfully. If possible, verify that your new host_genome actually filters out reads from that organism by using an input with known ground truth. You can generate a synthetic input file using `idseq-bench`.
+- Verify that your sample run completes successfully. If possible, verify that your new host_genome actually filters out reads from that organism by using an input with known ground truth. You can generate a synthetic input file using [idseq-bench](https://github.com/chanzuckerberg/idseq-bench).
 
 ## [DEPRECATED] Index file generation -- THE OLD WAY
 - You'll most likely be given a `.fa` or `.fna` file. If you get an `.fna` file, you can safely rename it to `.fa`.
