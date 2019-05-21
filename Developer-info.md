@@ -249,7 +249,7 @@ You can run ESLint for JSX linting checks. Uses our shared .eslintrc settings.
 
 ## Profiler
 
-- Go to: https://github.com/chanzuckerberg/idseq-web/wiki/Profiling-and-performance-optimization
+- Go to: https://github.com/chanzuckerberg/idseq-web/wiki/%5BDev%5D-Profiling-and-performance-optimization
 
 ## Index Update
 
