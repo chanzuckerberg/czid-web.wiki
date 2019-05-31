@@ -16,7 +16,8 @@ Everything you need to get started should be in `./bin/setup`.   If there's anyt
 
 ## Configuring your AWS CLI
 
-See instructions [on the CZI Wiki](https://wiki.czi.team/display/SI/AWS+at+CZI)
+- See instructions [on the CZI Wiki](https://wiki.czi.team/display/SI/AWS+at+CZI)
+- Test by running a command such as `aws s3 ls`.
 
 ## Managing your local server
 
