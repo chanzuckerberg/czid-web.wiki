@@ -19,6 +19,12 @@ Everything you need to get started should be in `./bin/setup`.   If there's anyt
 - See instructions [on the CZI Wiki](https://wiki.czi.team/display/SI/AWS+at+CZI)
 - Test by running a command such as `aws s3 ls`.
 
+## Code structure overview docs
+
+- https://czi.quip.com/bLAGAPbIG7lg/2019-05-31-idseq-web-code-structure-review
+- https://czi.quip.com/IT6vAmi1rBQW/2-26-19-Architecture-review
+- https://czi.quip.com/5zUbAjyS8TaY/2019-03-07-IdSeq-Code
+
 ## Managing your local server
 
 Start your server with:
