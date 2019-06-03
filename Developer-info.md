@@ -176,7 +176,7 @@ ssh-agent idseq-staging.pem
 
 ## DB backup/restore within and across environments
 
-Note: that this requires the proper ssh config to access the deployed versions of the site. Set up [blessclient](https://github.com/chanzuckerberg/blessclient) with the `blessconfig.yml` for idseq (ask someone on the team for the file location). 
+Note: that this requires the proper ssh config to access the deployed versions of the site. Set up [blessclient](https://github.com/chanzuckerberg/blessclient) with the `blessconfig.yml` in idseq-infra.
 
 Note: `bin/clam` requires gems, so to run it locally, run this first: `bundle install`.
 
