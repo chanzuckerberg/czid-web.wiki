@@ -7,7 +7,8 @@ To get a local `development` instance running on a Mac OS X computer:
 
 1. Run `bin/setup` within the repo:  
 **Note (10/10/2018)**: Prior to running the above command, you may need to configure your AWS CLI. (See Below)
-**Note (06/28/2019**: Prior to running the above command, you may need to configure Docker to use at least 4 GB of memory.
+
+**Note (06/28/2019)**: Prior to running the above command, you may need to configure Docker to use at least 4 GB of memory.
 
 1. Then run `npm start` in a separate shell and keep it running so frontend changes you make are picked up continuously.
 
