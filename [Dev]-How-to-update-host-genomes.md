@@ -3,6 +3,12 @@
 - Upload the file to `s3://idseq-database/host_filter/carp/2019-04-17/` or similar depending on the name of your host genome and the date you're generating it.
 - Copy `ERCC.fasta` and `ERCC.gtf` from `s3://idseq-database/host_filter/ercc/<most-recent-timestamp>/` folder to your host_filter folder (e.g. `s3://idseq-database/host_filter/carp/2019-04-17/`)
 - Use [host_genome.json](https://github.com/chanzuckerberg/idseq-dag/blob/master/examples/host_genome.json) as a template, change the relevant paths and run `idseq_dag --no-versioned-output host_genome.json` to generate new host genome index files.
+
+## How to retrieve files from NCBI
+This is only necessary if you're given an accession like `GCF_000325575.1`:
+- Go to NCBI and search for the accession: https://www.ncbi.nlm.nih.gov/assembly/
+- In the right sidebar, click "Download the RefSeq/GenBank assembly". Use the RefSeq one if available because it may be de-duped/curated (https://www.ncbi.nlm.nih.gov/books/NBK50679/#RefSeqFAQ.what_is_the_difference_between_1).
+- Download the file that ends in `_genomic.fna.gz` or similar and that's your FASTA file.
   
 ## Web app update
 - The web app then needs to be informed of the presence of a new host genome and the location of its index files. You could go to [idseq.net/host_genomes](https://idseq.net/host_genomes) and add your new host_genome record to the db from there through the web interface. However, it would be better to add it through a migration and thereby document it as code, like this [template](https://github.com/chanzuckerberg/idseq-web/blob/0efb9d50d08cd6f85ea9d1024c8b420bcb799565/db/migrate/20190417183014_add_carp_host.rb).
