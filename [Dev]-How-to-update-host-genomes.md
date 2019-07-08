@@ -24,6 +24,13 @@ This is only necessary if you're given an accession like `GCF_000325575.1`:
 - When your Host Genome is selected, verify that input fields show up for the required metadata fields. This confirms that metadata fields were properly added to your host genome.
 - Verify that your sample run completes successfully. If possible, verify that your new host_genome actually filters out reads from that organism by using an input with known ground truth. You can generate a synthetic input file using [idseq-bench](https://github.com/chanzuckerberg/idseq-bench).
 
+## Debugging
+- Issue: `EXITING because of FATAL PARAMETER ERROR: limitGenomeGenerateRAM=50000000000is too small for your genome. SOLUTION: please specify --limitGenomeGenerateRAM not less than 80391552384 and make that much RAM available`.
+- Solution: Hardcode `--limitGenomeGenerateRAM 80391552384` in `idseq_pipeline/commands/host_indexing_functions#make_star_index` locally and run again.
+
+- Issue: Host generation is taking several hours before even reaching "start making STAR index".
+- Solution: You may be stuck at the split_fasta step (add debug log lines to pinpoint the hang). In Python3 with self assembled fasta files, you may run into a string encoding issue (e.g. a comparison `line[0] == '>'` will fail with the wrong encoding). Try changing all the open lines in split_fasta to UTF-8 instead of bytes like `open(m8_file, 'r', encoding='utf-8')`.
+
 ## [DEPRECATED] Index file generation -- THE OLD WAY
 - You'll most likely be given a `.fa` or `.fna` file. If you get an `.fna` file, you can safely rename it to `.fa`.
 - Upload the file to `s3://idseq-database/host_filter/cat/2018-12-04-utc-1543964501-unixtime__2018-12-04-utc-1543964501-unixtime/`. 
@@ -36,7 +43,3 @@ This is only necessary if you're given an accession like `GCF_000325575.1`:
 - In cases where you get a .fa and .gtf file, you want to append the ERCC equivalent to both. So go to s3://idseq-database/host_filter/ercc/{current}, and generate 2 new files like genome_with_ercc.fa and genome_with_ercc.gtf. You can do something like `cat file1 file2 > new_file`.
 - In cases where you get a GFF file, convert to GTF by installing gffread and running `gffread my.gff3 -T -o my.gtf` (http://ccb.jhu.edu/software/stringtie/gff.shtml).
 - The GTF/ERCC files are needed so that STAR will map the ERCCs and host genes in the pipeline.
-
-#### Debugging
-- Example error: `EXITING because of FATAL PARAMETER ERROR: limitGenomeGenerateRAM=50000000000is too small for your genome. SOLUTION: please specify --limitGenomeGenerateRAM not less than 80391552384 and make that much RAM available`.
-- Solution: Hardcode `--limitGenomeGenerateRAM 80391552384` in `idseq_pipeline/commands/host_indexing_functions#make_star_index` locally and run again.
