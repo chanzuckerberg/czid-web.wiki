@@ -13,7 +13,7 @@ IDseq is a platform for investigating and exploring metagenomic sequencing data.
 
 ### Is there a point of contact on your team who can field questions about your team and projects on the team?
 
-Please Slack @jsheu (Jonathan Sheu).
+[Add Tiago here]
 
 ### What access to infrastructure that may be necessary to work on projects on your team?
 
