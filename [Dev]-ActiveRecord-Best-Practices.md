@@ -84,4 +84,4 @@ end
 ```
 
 ## Security Best Practices
-- https://czi.quip.com/JthOA8QyNWSv/Rails-Security-Best-Practices
+- See tips here: https://czi.quip.com/JthOA8QyNWSv/Rails-Security-Best-Practices
