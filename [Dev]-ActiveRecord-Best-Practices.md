@@ -82,3 +82,17 @@ results.failed_instances.each do |model|
   errors.push(model.errors.full_messages[0])
 end
 ```
+
+## Security Best Practices
+
+1) Whenever possible, parameterize the statement so that the structure of the query can't be changed by user input. Avoid string interpolation, which introduces potential injection points. Example: `model.where("project_id in (?)", editable_project_ids)` instead of `model.where("project_id in (#{editable_project_ids.join(',')})")`. Remember that you would still need to check access control for allowed values.
+
+If string interpolation is unavoidable:
+
+2) Ensure there is a whitelist for acceptable and expected parameter values right before the query. Discard any input that doesn't match and consider alerting on suspicious requests. Example: In `TaxonLineage.where("#{level}_taxid")`, check that `level` is on a list of level values.
+
+3) Consider using ActiveRecord quoting methods around query parameters (https://api.rubyonrails.org/classes/ActiveRecord/ConnectionAdapters/Quoting.html).
+
+4) Consider using ActiveRecord sanitize_sql methods (https://api.rubyonrails.org/classes/ActiveRecord/Sanitization/ClassMethods.html). Note: these are protected methods.
+
+5) If all else fails, use manual input sanitization methods such as a pattern whitelist. Note: This may give a false sense of security and be possible to bypass.
