@@ -96,3 +96,5 @@ If string interpolation is unavoidable:
 4) Consider using ActiveRecord sanitize_sql methods (https://api.rubyonrails.org/classes/ActiveRecord/Sanitization/ClassMethods.html). Note: these are protected methods.
 
 5) If all else fails, use manual input sanitization methods such as a pattern whitelist. Note: This may give a false sense of security and be possible to bypass.
+
+Also, run brakeman to review security warnings, ex: `brakeman --no-pager -o brakeman_output.html`
