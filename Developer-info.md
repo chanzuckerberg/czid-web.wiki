@@ -29,7 +29,7 @@ Everything you need to get started should be in `./bin/setup`.   If there's anyt
 - https://czi.quip.com/IT6vAmi1rBQW/2-26-19-Architecture-review
 - https://czi.quip.com/5zUbAjyS8TaY/2019-03-07-IdSeq-Code
 
-## See additional engineering references here
+## Additional engineering references
 
 - https://czi.quip.com/folder/engineering-references
 
