@@ -52,20 +52,12 @@ If there is a `Gemfile` update, you may need to restart the web back-end with `d
 
 ## User account logins
 
-In development environment, you can use the following credentials to login for all the non-read operations:
+You can create an admin user for yourself on your local development instance by doing:
 
 ```
-  email: fake@example.com
-  password: password
-```
+docker-compose run web "rails c"
 
-After you deploy the code, you will have to log into the rails console into the cluster and create a user credential as follows:
-
-```
-idseq-web yf$ docker-compose run web "rails c"
-Running via Spring preloader in process 2608
-Loading staging environment (Rails 5.1.4)
-irb(main):001:0> User.create(email: 'your@email.com', name: 'Your Name', password: 'yourpass', password_confirmation: 'yourpass', authentication_token: 'your_auth_token')
+User.create(email: 'your@email.com', name: 'Your Name', password: 'yourpass', password_confirmation: 'yourpass', role: 1)
 ```
 
 You can then log in with the email/password you specified.
