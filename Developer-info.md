@@ -234,6 +234,10 @@ e) it seems idseq-web project hosts multiple components (pipeline-monitor, resul
 
 > Yes all the replacements scale up first and then the deployment switches over
 
+f) If I'm setting up a new deployment of idseq-web, what environment configuration should I use?
+
+Deploy in production mode. See the settings in prod.rb. Don't use staging/development/test as those environments may not be suitable for use on the open internet!
+
 ## Submit a sample
 
 1. Make sure your AWS CLI is properly configured. i.e. `~/.aws/credentials` and `~/.aws/config` are setup correctly (you may need to follow site-specific instructions for how to do that). Log into your idseq account and follow instructions from this [page](https://idseq.net/cli_user_instructions)
