@@ -5,7 +5,7 @@ To get a local `development` instance running on a Mac OS X computer:
 1. Clone this repo.  
 **Note**: If you are using SSH keys with Github, you will need to take the extra step of [authorizing them](https://wiki.czi.team/x/GIOB) to work with CZI's single sign-on.`
 
-1. Run `bin/setup` within the repo:  
+1. Within the repo run `bin/setup-macos` if you're using macOS and `bin/setup-ubuntu` if you're using Ubuntu:  
 * **Note (10/10/2018)**: Prior to running the above command, you may need to configure your AWS CLI. (See Below)
 * **Note (06/28/2019)**: Prior to running the above command, you may need to configure Docker to use at least 4 GB of memory and 2 GB of swap.
 
