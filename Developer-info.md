@@ -32,6 +32,7 @@ Everything you need to get started should be in `./bin/setup`.   If there's anyt
 ## Additional engineering references
 
 - https://czi.quip.com/folder/engineering-references
+- In particular, new engineers must review "Security Best Practices".
 
 ## Managing your local server
 
