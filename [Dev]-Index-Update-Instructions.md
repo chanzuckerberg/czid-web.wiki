@@ -5,6 +5,8 @@
    * [**accession2taxid**](https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/accession2taxid): accession(sequence identifier as shown in nt/nr) to taxon id mapping. We build the mapping into a berkeley db table through python shelve.
    * [**taxdump.tar.gz**](https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz): taxonomy information including the whole NCBI taxonomy information. We build the taxon to lineage mapping into a berkeley db table similar to above.
 
+  The files above are copied automatically by the process [described here](https://github.com/chanzuckerberg/idseq-web/wiki/%5BDev%5D-Index-Update-Instructions#copy-required-data-from-ncbi-to-s3). 
+
   The next section details the index update process.
 
 
