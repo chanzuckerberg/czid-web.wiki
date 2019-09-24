@@ -9,6 +9,9 @@
 
   The next section details the index update process.
 
+## Important Update
+
+  As for this writing, we have switched back to using Berkeley DB instead of SQLite, because of a concurrency issue. Therefore, consider the `.sqlite3` files mentioned below to be `.db` Berkeley DB files. 
 
 ## Step by Step Guide for Index Update (IdSeq Internal)
 
@@ -61,6 +64,8 @@
 
   * The index is built with rapsearch2 on **nr** through [a cloud_init script](https://github.com/chanzuckerberg/idseq-infra/blob/master/terraform/envs/staging/index-rapsearch/templates/cloud_init.sh.tpl). It could be kicked off as part of the [submit_idseq_update_jobs](https://us-west-2.console.aws.amazon.com/lambda/home?region=us-west-2#/functions/submit_idseq_update_jobs?tab=graph) lambda function mentioned above.
   * `s3://idseq-database/alignment_indexes/<DATESTAMP>/nr_rapsearch[.info]` should be generated from this step.
+  * The log file of the cloud init script run should also be copied over: ``s3://idseq-database/alignment_indexes/<DATESTAMP>/NR_cloud-init-output.log``
+
 
 ### Build accession2taxid Lookup  Table and nt/nr Lookup Table
 
@@ -70,7 +75,8 @@
     * `s3://idseq-database/alignment_data/<DATESTAMP>/taxid2wgs_accession.sqlite3`: taxon to list of whole genome accessions
     * `s3://idseq-database/alignment_data/<DATESTAMP>/nr_loc.sqlite3`: accession to seqeunce location info in nr
     * `s3://idseq-database/alignment_data/<DATESTAMP>/nt_loc.sqlite3`: accession to seqeunce location info in nt
-
+  * The log file of the cloud init script run should also be copied over: `s3://idseq-database/alignment_data/<DATESTAMP>/ACCESSIONS_cloud-init-output.log`
+  
 
 ### Build Taxonomy and Lineage Database
 
@@ -78,7 +84,8 @@
   * A number of critical files will be generated including
     * `s3://idseq-database/taxonomy/<DATESTAMP>/taxid-lineages.sqlite3`: taxon to lineage lookup table
     * `s3://idseq-database/taxonomy/<DATESTAMP>/deuterostome_taxids.txt`: deuterostome list
-    * `s3://idseq-database/taxonomy/<DATESTAMP>/taxid-lineages.csv.gz: lineage csv used for idseq-web taxon_lineage table
+    * `s3://idseq-database/taxonomy/<DATESTAMP>/taxid-lineages.csv.gz`: lineage csv used for idseq-web taxon_lineage table
+  * The log file of the cloud init script run should also be copied over: `s3://idseq-database/taxonomy/<DATESTAMP>/LINEAGE_cloud-init-output.log`
 
 ### Self-termination mechanisms
 
