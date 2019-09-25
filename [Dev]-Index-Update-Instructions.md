@@ -54,7 +54,7 @@
 ### Copy Required Data from NCBI to S3
 
   * Copy script on [github](https://github.com/chanzuckerberg/idseq-copy-tool)
-  * The script will run twice a month through the [submit_ncbi_copy_job](submit_ncbi_copy_job) lambda function and be stored under `s3://idseq-database/ncbi-sources/<DATESTAMP>`
+  * The script will run twice a month through the [submit_ncbi_copy_job](https://us-west-2.console.aws.amazon.com/lambda/home?region=us-west-2#/functions/submit_ncbi_copy_job?tab=graph) lambda function and be stored under `s3://idseq-database/ncbi-sources/<DATESTAMP>`
   * The list of files downloaded are listed in the Overview section
 
 ### Build Index from  NT
