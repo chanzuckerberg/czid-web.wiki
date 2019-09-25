@@ -59,11 +59,13 @@
 
 ### Build Index from  NT
 
+  * This should execute in 24 to 72 hours
   * The index is built with gsnap on **nt** through [a cloud_init script](https://github.com/chanzuckerberg/idseq-infra/blob/master/terraform/envs/staging/index-gsnap/templates/cloud_init.sh.tpl). It could be kicked off as part of the [submit_idseq_update_jobs](https://us-west-2.console.aws.amazon.com/lambda/home?region=us-west-2#/functions/submit_idseq_update_jobs?tab=graph) lambda function mentioned above.
   * `s3://idseq-database/alignment_indexes/<DATESTAMP>/nt_k16.tar` should be generated from this step.
 
 ### Build Index from  NR
 
+  * This should execute in less than 24 hours
   * The index is built with rapsearch2 on **nr** through [a cloud_init script](https://github.com/chanzuckerberg/idseq-infra/blob/master/terraform/envs/staging/index-rapsearch/templates/cloud_init.sh.tpl). It could be kicked off as part of the [submit_idseq_update_jobs](https://us-west-2.console.aws.amazon.com/lambda/home?region=us-west-2#/functions/submit_idseq_update_jobs?tab=graph) lambda function mentioned above.
   * `s3://idseq-database/alignment_indexes/<DATESTAMP>/nr_rapsearch[.info]` should be generated from this step.
   * The log file of the cloud init script run should also be copied over: ``s3://idseq-database/alignment_indexes/<DATESTAMP>/NR_cloud-init-output.log``
@@ -71,6 +73,7 @@
 
 ### Build accession2taxid Lookup  Table and nt/nr Lookup Table
 
+  * This should execute in less than 24 hours
   * The accession2taxid lookup table is generated on all the accession2taxid files under `s3://idseq-database/ncbi-sources/<DATESTAMP>/accession2taxid/` through  [a cloud_init script](https://github.com/chanzuckerberg/idseq-infra/blob/master/terraform/envs/staging/index-accessions/templates/cloud_init.sh.tpl). It could be kicked off as part of the [submit_idseq_update_jobs](https://us-west-2.console.aws.amazon.com/lambda/home?region=us-west-2#/functions/submit_idseq_update_jobs?tab=graph) lambda function mentioned above.
   * A number of critical files will be generated through this step including
     * `s3://idseq-database/alignment_data/<DATESTAMP>/accession2taxid.sqlite3`: accession to taxid lookup table
@@ -82,6 +85,7 @@
 
 ### Build Taxonomy and Lineage Database
 
+  * This should execute in less than 24 hours
   * The index is built with gsnap on taxdump.tar.gz  through [a cloud_init script](https://github.com/chanzuckerberg/idseq-infra/blob/master/terraform/envs/staging/index-lineages/templates/cloud_init.sh.tpl). It could be kicked off as part of the [submit_idseq_update_jobs](https://us-west-2.console.aws.amazon.com/lambda/home?region=us-west-2#/functions/submit_idseq_update_jobs?tab=graph) lambda function mentioned above.
   * A number of critical files will be generated including
     * `s3://idseq-database/taxonomy/<DATESTAMP>/taxid-lineages.sqlite3`: taxon to lineage lookup table
