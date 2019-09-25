@@ -22,25 +22,11 @@
   3. Kickoff the indexing jobs (one-click index generation): go to the [submit_idseq_update_jobs](https://us-west-2.console.aws.amazon.com/lambda/home?region=us-west-2#/functions/submit_idseq_update_jobs?tab=graph) lambda function. Configure a test event with ``` {"NcbiDate": "<DATESTAMP>" } ``` and click the **Test** button to start the index building. It takes about two days for the index to be generated. The gsnap indexing is typically the slowest. The presence of `s3://idseq-database/alignment_indexes/<DATESTAMP>/nt_k16.tar` typically indicates that the index is done generating.  But to be sure. Please read through the components sections below to make sure all the data is generated. NOTE: if there is an error in a update job and execution halts, you will need to manually terminate the job's ec2 instance to run it again. Monitor the running jobs by tailing the local machine log. For example: `ssh ec2-user@10.131.102.49` and `tail -f /var/log/cloud-init-output.log`.
 `
   4. Deploying the index to the staging tier
+     
+     * Run update_lineage_db on idseq-web: `bin/shell staging " NCBI_DATE=<DATESTAMP> rake update_lineage_db"`. This can take more than an hour.  
 
-     * Figure out what the next lineage_version should be by making `<LINEAGE_VERION> = AlignmentConfig.last.lineage_version + 1`
-     * Run update_lineage_db on idseq-web: `bin/shell staging " REFERENCE_S3_FOLDER=s3://idseq-database/taxonomy/<DATESTAMP> LINEAGE_VERSION=<LINEAGE_VERSION> rake  update_lineage_db"`
-     * Create a new AlignmentConfig with the following script (replace the <VAR> accordingly)
-     ```
-     name = "<DATESTAMP>"
-     AlignmentConfig.create(
-       name: name,
-       lineage_version: <LINEAGE_VERION> ,
-       index_dir_suffix: name,
-       s3_nt_db_path: "s3://idseq-database/alignment_data/#{name}/nt",
-       s3_nt_loc_db_path: "s3://idseq-database/alignment_data/#{name}/nt_loc.sqlite3",
-       s3_nr_db_path: "s3://idseq-database/alignment_data/#{name}/nr",
-       s3_nr_loc_db_path: "s3://idseq-database/alignment_data/#{name}/nr_loc.sqlite3",
-       s3_lineage_path: "s3://idseq-database/taxonomy/#{name}/taxid-lineages.sqlite3",
-       s3_accession2taxid_path: "s3://idseq-database/alignment_data/#{name}/accession2taxid.sqlite3",
-       s3_deuterostome_db_path: "s3://idseq-database/taxonomy/#{name}/deuterostome_taxids.txt"
-     )
-     ```
+     * Run create_alignment_config on idseq-web: `bin/shell staging " NCBI_DATE=<DATESTAMP> rake create_alignment_config"`. This should be take less than a minute. 
+
      * Update phage list: follow instructions in [taxon_lineage_helper.json](https://github.com/chanzuckerberg/idseq-web/blob/master/app/helpers/taxon_lineage_helper.rb)
      * Update default alignment index update on terraform to enable the new index. Please make sure there are no pipeline jobs running in the tier.
        * `git clone git@github.com:chanzuckerberg/idseq-infra.git; cd idseq-infra`
