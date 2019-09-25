@@ -7,6 +7,8 @@
 
   The files above are copied automatically by the process [described here](https://github.com/chanzuckerberg/idseq-web/wiki/%5BDev%5D-Index-Update-Instructions#copy-required-data-from-ncbi-to-s3). 
 
+  [View current indexing ec2 instances in auto-scaling groups](https://us-west-2.console.aws.amazon.com/ec2/autoscaling/home?region=us-west-2#AutoScalingGroups:filter=index-;view=instances)
+
   The next section details the index update process.
 
 ## Important Update
