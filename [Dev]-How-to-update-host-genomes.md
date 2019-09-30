@@ -26,7 +26,7 @@ This is only necessary if you're given an accession like `GCF_000325575.1`:
 - Verify that your sample run completes successfully. If possible, verify that your new host_genome actually filters out reads from that organism by using an input with known ground truth. You can generate a synthetic input file using [idseq-bench](https://github.com/chanzuckerberg/idseq-bench).
 
 ## Debugging
-- Issue: `EXITING because of FATAL PARAMETER ERROR: limitGenomeGenerateRAM=50000000000is too small for your genome. SOLUTION: please specify --limitGenomeGenerateRAM not less than 80391552384 and make that much RAM available`.
+- Issue: `EXITING because of FATAL PARAMETER ERROR: limitGenomeGenerateRAM=50000000000 is too small for your genome. SOLUTION: please specify --limitGenomeGenerateRAM not less than 80391552384 and make that much RAM available`.
 - Solution: Hardcode `--limitGenomeGenerateRAM 80391552384` in `idseq_pipeline/commands/host_indexing_functions#make_star_index` locally and run again.
 
 - Issue: Host generation is taking several hours before even reaching `start making STAR index`.
