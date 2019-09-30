@@ -33,6 +33,7 @@
        * change the alignment_index_date var in fogg.json to <DATESTAMP> and then run `fogg apply`
        * Go to terraform/envs/staging/{gsnap|rapsearch|web} and run `make apply` under each directory respectively
        * Submit a sample to the staging tier and make sure everything works fine
+     * Try a variety of samples to test performance (See "Random sample test library")
   5. Deploying the index to the prod tier: same as 4 except `s/staging/prod/`
 
 
