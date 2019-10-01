@@ -32,6 +32,9 @@ This is only necessary if you're given an accession like `GCF_000325575.1`:
 - Issue: Host generation is taking several hours before even reaching `start making STAR index`.
 - Solution: You may be stuck at the split_fasta step (add debug log lines to pinpoint the hang). In Python3 with self assembled fasta files, you may run into a string encoding issue (e.g. a comparison `line[0] == '>'` will fail with the wrong encoding). Try changing all the `open` lines in split_fasta to UTF-8 instead of bytes like `open(m8_file, 'r', encoding='utf-8')`.
 
+- Issue: `subprocess.CalledProcessError: Command [STAR command] returned non-zero exit status 104.`
+- Solution: This is likely the RAM issue above. Run the command separately to verify, ex: `STAR --runThreadN 32 --runMode genomeGenerate ...` and then hardcode the recommended RAM limit in your code.
+
 ## [DEPRECATED] Index file generation -- THE OLD WAY
 - You'll most likely be given a `.fa` or `.fna` file. If you get an `.fna` file, you can safely rename it to `.fa`.
 - Upload the file to `s3://idseq-database/host_filter/cat/2018-12-04-utc-1543964501-unixtime__2018-12-04-utc-1543964501-unixtime/`. 
