@@ -32,8 +32,10 @@
        * `git clone git@github.com:chanzuckerberg/idseq-infra.git; cd idseq-infra`
        * change the alignment_index_date var in fogg.json to <DATESTAMP> and then run `fogg apply`
        * Go to terraform/envs/staging/{gsnap|rapsearch|web} and run `make apply` under each directory respectively
+       * Redeploy to staging so that the env vars refresh from Chamber
        * Submit a sample to the staging tier and make sure everything works fine
-     * Try a variety of samples to test performance (See "Random sample test library")
+       * Verify that the new alignment config is in effect with `PipelineRun.last.alignment_config.name`
+     * Try a variety of samples to test performance
   5. Deploying the index to the prod tier: same as 4 except `s/staging/prod/`
 
 
