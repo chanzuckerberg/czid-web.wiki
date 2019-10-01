@@ -10,7 +10,9 @@ This is only necessary if you're given an accession like `GCF_000325575.1`:
 - Go to NCBI and search for the accession: https://www.ncbi.nlm.nih.gov/assembly/
 - In the right sidebar, click "Download the RefSeq/GenBank assembly". Use the RefSeq one if available because it may be de-duped/curated (https://www.ncbi.nlm.nih.gov/books/NBK50679/#RefSeqFAQ.what_is_the_difference_between_1).
 - Download the file that ends in `_genomic.fna.gz` or similar and that's your FASTA file.
-  
+- If there are multiple files such as `cds_from_genomic.fna.gz` or `rna_from_genomic.fna.gz`, pick the largest one that ends in only `_genomic.fna.gz`.
+- You should unpack the fasta file and rename the extension from .fna to .fa (same format).
+
 ## Web app update
 - The web app then needs to be informed of the presence of a new host genome and the location of its index files. You could go to [idseq.net/host_genomes](https://idseq.net/host_genomes) and add your new host_genome record to the db from there through the web interface. However, it would be better to add it through a migration and thereby document it as code, like this [template](https://github.com/chanzuckerberg/idseq-web/blob/master/app/lib/add_host_genome_migration_example.rb).
 - If you're just updating an existing HostGenome: write a migration that does something like HostGenome.find_by_name("Mouse") and updates s3_star_index_path and s3_bowtie2_index_path to the new paths.
