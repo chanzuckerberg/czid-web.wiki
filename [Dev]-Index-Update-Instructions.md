@@ -37,6 +37,7 @@
        * Verify that the new alignment config is in effect with `PipelineRun.last.alignment_config.name`
      * Try a variety of samples to test performance
   5. Deploying the index to the prod tier: same as 4 except `s/staging/prod/`
+  6. After deploying to prod, consider bumping the idseq-dag pipeline version to facilitate reruns.
 
 
 ## Components
