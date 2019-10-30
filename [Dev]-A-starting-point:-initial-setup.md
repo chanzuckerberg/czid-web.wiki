@@ -1,0 +1,40 @@
+## Setup
+
+To get a local `development` instance running on a Mac OS X computer:
+
+1. Clone this repo.  
+**Note**: If you are using SSH keys with Github, you will need to take the extra step of [authorizing them](https://wiki.czi.team/x/GIOB) to work with CZI's single sign-on.`
+
+1. Within the repo run `bin/setup-macos` if you're using macOS and `bin/setup-ubuntu` if you're using Ubuntu:  
+* **Note (10/10/2018)**: Prior to running the above command, you may need to configure your AWS CLI. (See Below)
+* **Note (06/28/2019)**: Prior to running the above command, you may need to configure Docker to use at least 4 GB of memory and 2 GB of swap.
+
+1. Then run `npm start` in a separate shell and keep it running so frontend changes you make are picked up continuously.
+
+1. Then open `http://localhost:3000` in your browser.
+
+Everything you need to get started should be in `./bin/setup-macos` (or `.bin/setup-ubuntu`). If there's anything missing, please edit and submit a pull request.
+
+## Configuring your AWS CLI
+
+- See instructions [on the CZI Wiki](https://wiki.czi.team/display/SI/AWS+at+CZI)
+- Test by running a command such as `aws s3 ls`.
+
+## Configuring Bless
+- See instructions [on the CZI Wiki](https://wiki.czi.team/display/SI/blessclient)
+
+## Populating the database
+Note: that this requires the proper ssh config to access the deployed versions of the site. Set up [blessclient](https://github.com/chanzuckerberg/blessclient) with the `blessconfig.yml` in idseq-infra.   For CZI deployment, instructions are here:  https://wiki.czi.team/display/SI/Accessing+AWS+Resources+through+BLESS
+
+Note: `bin/clam` requires gems, so to run it locally, run this first: `bundle install`.
+
+Note: If you run into the error `You must use Bundler 2 or greater with this lockfile. (Bundler::LockfileError)`, you can update with the [following steps](https://github.com/jekyll/jekyll/issues/7463#issuecomment-451686361).
+
+1. Backup your local `development` DB into a local file:
+`docker-compose exec web mysqldump -h db -u root idseq_development | gzip -c > idseq_development.sql.gz`
+1. Backup cloud `staging` DB into a local file (takes ~5min):
+`bin/clam staging 'mysqldump -h $RDS_ADDRESS -u $DB_USERNAME --password=$DB_PASSWORD idseq_staging | gzip -c' > idseq_staging.sql.gz`. Note: the env variables will be filled in by the staging server.
+1. Overwrite your local `development` DB with data from given backup file (takes ~30min):
+`docker-compose run web "gzip -dc idseq_staging.sql.gz | mysql -h db -u root --database idseq_development"`
+1. Let RAILS know it's okay to use staging data locally.
+`docker-compose run web bin/rails db:environment:set RAILS_ENV=development`
