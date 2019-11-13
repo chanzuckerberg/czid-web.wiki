@@ -242,3 +242,7 @@ Add the line to `Gemfile`, then re-build the docker image with `docker-compose b
 - Put up a pull request
 
 - Or try using a tool like `bundler-stats` https://olivierlacan.com/posts/why-wont-bundle-update/ https://stackoverflow.com/questions/11159282/why-is-gem-still-outdated-after-bundle-update
+
+## Docker tips
+
+- To avoid rebuilding your web image temporarily (e.g. after someone adds to the Gemfile), you can run `docker-compose run --entrypoint='' web bundle install` with your running container.
