@@ -246,4 +246,4 @@ Add the line to `Gemfile`, then re-build the docker image with `docker-compose b
 ## Docker tips
 
 - To avoid rebuilding your web image temporarily (e.g. after someone adds to the Gemfile), you can run `docker-compose run --entrypoint='' web bundle install` with your running container.
-- Alternatively, just pull the relevant image from DockerHub, where it has usually been generated already by Travis: e.g. `docker pull chanzuckerberg/idseq-web:sha-a133d833` . Then tag it: `docker tag <IMAGE ID> chanzuckerberg/idseq-web:compose` . You can find the id of the image you just pulled in the output of docker images.
+- Alternatively, just pull the relevant image from DockerHub, where it has usually been generated already by Travis: e.g. `docker pull chanzuckerberg/idseq-web:sha-a133d833` . Then tag it: `docker tag <IMAGE ID> chanzuckerberg/idseq-web:compose` . You can find the id of the image you just pulled in the output of Docker images.
