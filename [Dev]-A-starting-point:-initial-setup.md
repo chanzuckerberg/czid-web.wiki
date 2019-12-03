@@ -38,3 +38,4 @@ Note: If you run into the error `You must use Bundler 2 or greater with this loc
 `docker-compose run web "gzip -dc idseq_staging.sql.gz | mysql -h db -u root --database idseq_development"`
 1. Let RAILS know it's okay to use staging data locally.
 `docker-compose run web bin/rails db:environment:set RAILS_ENV=development`
+1. If you run into Elasticsearch errors, you need to run the Elasticsearch index script locally. Go to `/app/lib/tasks` and run `rake create_elasticsearch_indices`. Alternatively, copy and paste the model commands like `User.__elasticsearch__.create_index!(force: true)` and `User.__elasticsearch__.import`. You'll need to repeat this when you dump from staging.
