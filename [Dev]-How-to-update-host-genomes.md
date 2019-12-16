@@ -4,6 +4,7 @@
 - Copy `ERCC.fasta` and `ERCC.gtf` from `s3://idseq-database/host_filter/ercc/<most-recent-timestamp>/` folder to your host_filter folder (e.g. `s3://idseq-database/host_filter/carp/2019-04-17/`)
 - Use [host_genome.json](https://github.com/chanzuckerberg/idseq-dag/blob/master/examples/host_genome.json) as a template, change the relevant paths and run `idseq_dag --no-versioned-output host_genome.json` to generate new host genome index files.
 - The index files such as `*_STAR_genome.tar` will be put in a dir named by the version of the pipeline. Move all the files from that dir into its parent dir. 
+- Remember to include a README file detailing the generation source information in the same directory.
 
 ## How to retrieve files from NCBI
 This is only necessary if you're given an accession like `GCF_000325575.1`:
