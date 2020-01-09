@@ -19,6 +19,7 @@ This is only necessary if you're given an accession like `GCF_000325575.1`:
 - If you're just updating an existing HostGenome: write a migration that does something like HostGenome.find_by_name("Mouse") and updates s3_star_index_path and s3_bowtie2_index_path to the new paths.
 - When a new HostGenome is created, default metadata fields will be added automatically. After you've added the new host_genome in your local dev environment, do `HostGenome.find_by(name: "{YOUR_HOST_GENOME_NAME}").metadata_fields.pluck(:name)` and verify that metadata fields were added correctly. If you get an empty [], it may be because your local db does not have the field flags set. Try `MetadataField.all.where(default_for_new_host_genome: true)`. You should get a bunch of fields returned. 
 - (Uncommon) Remove any metadata fields such as "host_age", "diseases_and_conditions", or "host_sex" that don't make sense for your host. Add those changes to your migration code.
+- (Uncommon) If your host is an insect, add it to the constant `INSECT_GENOME_IDS` so that only insect-appropriate sample types will be suggested for it.
 - Verify things are working!
 
 ## Verification steps
