@@ -33,10 +33,10 @@ You can create an admin user for yourself on your local development instance by 
 ```
 docker-compose run web "rails c"
 
-User.create(email: 'your@email.com', name: 'Your Name', password: 'yourpass', password_confirmation: 'yourpass', role: 1)
+User.create(email: 'your@email.com', name: 'Your Name', role: 1)
 ```
 
-You can then log in with the email/password you specified.
+Due to using Auth0 even in local development, you'll need to ask someone to make you a user in the `czi-idseq-dev` Auth0 tenant (ask Jonathan/David).
 
 ## Render a react component
 Since rails is serving the bundled js file, you have access to the global `window.react_component` function provided.
