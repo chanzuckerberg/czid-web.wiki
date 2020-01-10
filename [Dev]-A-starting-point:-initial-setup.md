@@ -2,7 +2,7 @@
 For a Mac OS X computer, you'll need to install some additional software in order to get a development instance up and running on your local computer.
 
 - First, install `homebrew` if you don't already have it - get it from [https://brew.sh/](https://brew.sh/).
-- Install ruby via homebrew with the command `brew install ruby`. While Mac OS X ships with ruby, it is an older version that can't be properly updated; you'll especially run into problems with `bundler`. Make sure to update your $PATH to use this version of ruby.
+- Install ruby via homebrew with the command `brew install ruby`. While Mac OS X ships with ruby, it is an older version that can't be properly updated; you'll especially run into problems with `bundler`. Make sure to update your `$PATH` to use this version of ruby.
 - Install Docker Desktop, available from [https://www.docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop).
 
 ## Setup
@@ -36,7 +36,12 @@ Note: that this requires the proper ssh config to access the deployed versions o
 
 Note: `bin/clam` requires gems, so to run it locally, run this first: `bundle install`.
 
-Note: If you run into the error `You must use Bundler 2 or greater with this lockfile. (Bundler::LockfileError)`, you can update with the [following steps](https://github.com/jekyll/jekyll/issues/7463#issuecomment-451686361).
+Note: If you run into the error `You must use Bundler 2 or greater with this lockfile. (Bundler::LockfileError)`, you can update with the [following steps](https://github.com/jekyll/jekyll/issues/7463#issuecomment-451686361). Also be sure that the right version of ruby is in your `$PATH`; if you installed ruby via home brew, you can append the following lines to your `~/.zshrc` or `~/.bash_profile` to use it:
+```
+export PATH="/usr/local/lib/ruby/gems/2.6.0/bin:$PATH"
+export PATH="/usr/local/Cellar/ruby/2.6.5/bin:$PATH"
+export PATH="/usr/local/opt/ruby/bin:$PATH"
+```
 
 1. Backup your local `development` DB into a local file:
 `docker-compose exec web mysqldump -h db -u root idseq_development | gzip -c > idseq_development.sql.gz`
