@@ -37,7 +37,7 @@ Note: that this requires the proper ssh config to access the deployed versions o
 
 Note: `bin/clam` requires gems, so to run it locally, run this first: `bundle install`.
 
-Note: If you run into the error `You must use Bundler 2 or greater with this lockfile. (Bundler::LockfileError)`, you can update with the [following steps](https://github.com/jekyll/jekyll/issues/7463#issuecomment-451686361). Also be sure that the right version of ruby is in your `$PATH`; if you installed ruby via home brew, you can append the following lines to your `~/.zshrc` or `~/.bash_profile` to use it:
+Note: If you run into the error `You must use Bundler 2 or greater with this lockfile. (Bundler::LockfileError)`, you can update with the [following steps](https://github.com/jekyll/jekyll/issues/7463#issuecomment-451686361). Also be sure that the right version of ruby is in your `$PATH`; if you installed ruby via homebrew, you can append the following lines to your `~/.zshrc` or `~/.bash_profile` to use it:
 ```
 export PATH="/usr/local/lib/ruby/gems/2.6.0/bin:$PATH"
 export PATH="/usr/local/Cellar/ruby/2.6.5/bin:$PATH"
