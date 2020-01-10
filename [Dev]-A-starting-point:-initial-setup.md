@@ -1,3 +1,10 @@
+## Prerequisites
+For a Mac OS X computer, you'll need to install some additional software in order to get a development instance up and running on your local computer.
+
+- First, install `homebrew` if you don't already have it - get it from [https://brew.sh/](https://brew.sh/).
+- Install ruby via homebrew with the command `brew install ruby`. While Mac OS X ships with ruby, it is an older version that can't be properly updated; you'll especially run into problems with `bundler`. Make sure to update your $PATH to use this version of ruby.
+- Install Docker Desktop, available from [https://www.docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop).
+
 ## Setup
 
 To get a local `development` instance running on a Mac OS X computer:
