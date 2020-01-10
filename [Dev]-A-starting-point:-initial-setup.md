@@ -22,6 +22,7 @@ Everything you need to get started should be in `./bin/setup-macos` (or `.bin/se
 
 ## Configuring Bless
 - See instructions [on the CZI Wiki](https://wiki.czi.team/display/SI/blessclient)
+- When generating an ssh key, don't enter a passphrase when prompted - blessclient cannot currently read encrypted ssh keys.
 
 ## Populating the database
 Note: that this requires the proper ssh config to access the deployed versions of the site. Set up [blessclient](https://github.com/chanzuckerberg/blessclient) with the `blessconfig.yml` in idseq-infra.   For CZI deployment, instructions are here:  https://wiki.czi.team/display/SI/Accessing+AWS+Resources+through+BLESS
