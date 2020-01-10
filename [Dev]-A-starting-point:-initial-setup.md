@@ -32,6 +32,7 @@ Everything you need to get started should be in `./bin/setup-macos` (or `.bin/se
 - When generating an ssh key, don't enter a passphrase when prompted - blessclient cannot currently read encrypted ssh keys.
 
 ## Populating the database
+### Caveats
 Note: that this requires the proper ssh config to access the deployed versions of the site. Set up [blessclient](https://github.com/chanzuckerberg/blessclient) with the `blessconfig.yml` in idseq-infra.   For CZI deployment, instructions are here:  https://wiki.czi.team/display/SI/Accessing+AWS+Resources+through+BLESS
 
 Note: `bin/clam` requires gems, so to run it locally, run this first: `bundle install`.
@@ -42,7 +43,7 @@ export PATH="/usr/local/lib/ruby/gems/2.6.0/bin:$PATH"
 export PATH="/usr/local/Cellar/ruby/2.6.5/bin:$PATH"
 export PATH="/usr/local/opt/ruby/bin:$PATH"
 ```
-
+### Steps
 1. Backup your local `development` DB into a local file:
 `docker-compose exec web mysqldump -h db -u root idseq_development | gzip -c > idseq_development.sql.gz`
 1. Backup cloud `staging` DB into a local file (takes ~5min):
