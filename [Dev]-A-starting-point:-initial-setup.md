@@ -16,7 +16,7 @@ To get a local `development` instance running on a Mac OS X computer:
 * **Note (10/10/2018)**: Prior to running the above command, you may need to configure your AWS CLI. (See Below)
 * **Note (06/28/2019)**: Prior to running the above command, you may need to configure Docker to use at least 4 GB of memory and 2 GB of swap.
 
-1. Then run `npm start` in a separate shell and keep it running so frontend changes you make are picked up continuously.
+1. Then run `npm start` in a separate shell and keep it running so frontend changes you make are picked up continuously. (If you don't yet have `npm` installed, run `brew install node` first.)
 
 1. Then open `http://localhost:3000` in your browser.
 
