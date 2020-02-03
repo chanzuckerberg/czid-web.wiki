@@ -1,4 +1,4 @@
-Welcome to the idseq-web wiki! Please navigate using the right sidebar.
+Welcome to the idseq-web wiki! Please navigate using the right sidebar ➡
 
 ### Getting started
 - [[Dev] A starting point: initial setup](https://github.com/chanzuckerberg/idseq-web/wiki/%5BDev%5D-A-starting-point:-initial-setup)
