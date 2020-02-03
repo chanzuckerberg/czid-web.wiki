@@ -13,9 +13,9 @@
 
 ## Important Update
 
-  As for this writing, we have switched back to using Berkeley DB instead of SQLite. 
+  As of this writing, we have switched back to using Berkeley DB instead of SQLite. 
 
-## Step by Step Guide for Index Update (IdSeq Internal)
+## Step by Step Guide for Index Update (IDseq Internal)
 
   1. Make sure you have access to [idseq-infra](https://github.com/chanzuckerberg/idseq-infra) and the right AWS credentials for the idseq account
   2. Find the latest ncbi download datestamp `<DATESTAMP>` by looking at `aws s3 ls s3://idseq-database/ncbi-sources/`
