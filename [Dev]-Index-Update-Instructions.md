@@ -52,7 +52,7 @@
 
 ### Build Index from  NT
 
-  * This should execute in 24 to 72 hours
+  * This should execute in 24 to 72 hours (took ~51 hrs in Feb 2020).
   * The index is built with gsnap on **nt** through [a cloud_init script](https://github.com/chanzuckerberg/idseq-infra/blob/master/terraform/envs/staging/index-gsnap/templates/cloud_init.sh.tpl). It could be kicked off as part of the [submit_idseq_update_jobs](https://us-west-2.console.aws.amazon.com/lambda/home?region=us-west-2#/functions/submit_idseq_update_jobs?tab=graph) lambda function mentioned above.
   * `s3://idseq-database/alignment_indexes/<DATESTAMP>/nt_k16.tar` should be generated from this step.
 
