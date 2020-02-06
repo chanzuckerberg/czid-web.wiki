@@ -30,7 +30,7 @@
      * Update phage list: follow instructions in [taxon_lineage_helper.json](https://github.com/chanzuckerberg/idseq-web/blob/master/app/helpers/taxon_lineage_helper.rb)
      * Update default alignment index update on terraform to enable the new index. Please make sure there are no pipeline jobs running in the tier.
        * `git clone git@github.com:chanzuckerberg/idseq-infra.git; cd idseq-infra`
-       * change the alignment_index_date var in fogg.json to <DATESTAMP> and then run `fogg apply`
+       * change the alignment_index_date var in fogg.yml to <DATESTAMP> and then run `fogg apply`
        * Go to terraform/envs/staging/{gsnap|rapsearch|web} and run `make apply` under each directory respectively
        * Redeploy to staging so that the env vars refresh from Chamber
        * Submit a sample to the staging tier and make sure everything works fine
