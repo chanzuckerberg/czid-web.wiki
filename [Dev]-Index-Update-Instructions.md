@@ -13,7 +13,8 @@
 
 ## Important Update
 
-  As of this writing, we have switched back to using Berkeley DB instead of SQLite. 
+- As of this writing, we have switched back to using Berkeley DB instead of SQLite.
+- 2020-02-16: Ensure that in `alignment_data` you have LZ4 versions of NR and NT (`nr.lz4` and `nt.lz4`) to checksum against reference download corruption. Otherwise, there will be unpredictable and hard to debug errors.
 
 ## Step by Step Guide for Index Update (IDseq Internal)
 
