@@ -69,6 +69,10 @@ For running the tests:
 ```
 docker-compose run --rm web "rake test"
 ```
+and for RSpec tests:
+```
+docker-compose run --rm web "bundle exec rspec"
+```
 
 ## Using GIT and GITHUB for development
 
