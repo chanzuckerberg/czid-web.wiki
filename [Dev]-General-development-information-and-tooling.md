@@ -128,6 +128,8 @@ In addition to using your local `development` instance, you may obtain access to
 You can now run a non-interactive command on a cloud web container like so
 `bin/clam <env> 'echo $HOSTNAME'`
 
+Some local environment variables are now being managed using `chamber`: https://github.com/segmentio/chamber
+
 
 ## Interactive shells
 
