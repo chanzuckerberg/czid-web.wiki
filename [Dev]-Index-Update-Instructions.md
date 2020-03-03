@@ -37,6 +37,7 @@
        * Submit a sample to the staging tier and make sure everything works fine
        * Verify that the new alignment config is in effect with `PipelineRun.last.alignment_config.name`
      * Try a variety of samples to test performance
+     * Submit a PR to update `ALIGNMENT_CONFIG_DEFAULT_NAME` in `docker-compose.yml` for local dev submissions.
   5. Terminate all current ec2 instances running in rapsearch or gsnap autoscaling groups, so that new ones will spawn and grab the updated NCBI indexes
   6. Deploying the index to the prod tier: same as 4 except `s/staging/prod/`
   7. After deploying to prod, consider bumping the idseq-dag pipeline version to facilitate reruns.
