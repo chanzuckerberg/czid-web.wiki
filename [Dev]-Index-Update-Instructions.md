@@ -18,28 +18,23 @@
 
 ## Step by Step Guide for Index Update (IDseq Internal)
 
-  1. Make sure you have access to [idseq-infra](https://github.com/chanzuckerberg/idseq-infra) and the right AWS credentials for the idseq account
+  1. Make sure you have access to the [idseq](https://github.com/chanzuckerberg/idseq) monorepo and the right AWS credentials for the idseq account
   2. Find the latest ncbi download datestamp `<DATESTAMP>` by looking at `aws s3 ls s3://idseq-database/ncbi-sources/`
   3. Kickoff the indexing jobs (one-click index generation): go to the [submit_idseq_update_jobs](https://us-west-2.console.aws.amazon.com/lambda/home?region=us-west-2#/functions/submit_idseq_update_jobs?tab=graph) lambda function. Configure a test event with ``` {"NcbiDate": "<DATESTAMP>" } ``` and click the **Test** button to start the index building. It takes about two days for the index to be generated. The gsnap indexing is typically the slowest. The presence of `s3://idseq-database/alignment_indexes/<DATESTAMP>/nt_k16.tar` typically indicates that the index is done generating.  But to be sure. Please read through the components sections below to make sure all the data is generated. NOTE: if there is an error in a update job and execution halts, you will need to manually terminate the job's ec2 instance to run it again. Monitor the running jobs by tailing the local machine log. For example: `ssh ec2-user@10.131.102.49` and `tail -f /var/log/cloud-init-output.log`.
 `
-  4. Deploying the index to the staging tier
+  4. Add the `NCBI_DATE` to the [list of index names in the idseq monorepo](https://github.com/chanzuckerberg/idseq/blob/master/workflows/terraform/alignment.tf) for BOTH gsnap and rapsearch2. If there are two names in that file already, remove the oldest when you add yours. Follow the instructions in that repo to deploy. At time of writing that means navigating to the `workflows` directory and for `dev` running `source environment` then `make deploy`, for staging running `source environment.staging` then `make deploy`, and for prod running `source environment.prod` then `make deploy`. Agree to the confirmation prompt from `make deploy`. Soon this will be automated further so this guide may be out of date. Please confirm in that repo. Be sure to deploy to all three environments!
+
+  5. Deploying the index to the staging tier
      
      * Run update_lineage_db on idseq-web: `bin/shell staging " NCBI_DATE=<DATESTAMP> rake update_lineage_db"`. This can take more than an hour.  
 
      * Run create_alignment_config on idseq-web: `bin/shell staging " NCBI_DATE=<DATESTAMP> rake create_alignment_config"`. This should be take less than a minute. 
 
      * Update phage list: follow instructions in [taxon_lineage_helper.json](https://github.com/chanzuckerberg/idseq-web/blob/master/app/helpers/taxon_lineage_helper.rb)
-     * Update default alignment index update on terraform to enable the new index. Please make sure there are no pipeline jobs running in the tier.
-       * `git clone git@github.com:chanzuckerberg/idseq-infra.git; cd idseq-infra`
-       * change the alignment_index_date var in fogg.yml to <DATESTAMP> and then run `fogg apply`
-       * Go to terraform/envs/staging/{gsnap|rapsearch|web} and run `make apply` under each directory respectively
-       * Redeploy to staging so that the env vars refresh from Chamber
-       * Submit a sample to the staging tier and make sure everything works fine
-       * Verify that the new alignment config is in effect with `PipelineRun.last.alignment_config.name`
      * Try a variety of samples to test performance
-  5. Terminate all current ec2 instances running in rapsearch or gsnap autoscaling groups, so that new ones will spawn and grab the updated NCBI indexes
-  6. Deploying the index to the prod tier: same as 4 except `s/staging/prod/`
-  7. After deploying to prod, consider bumping the idseq-dag pipeline version to facilitate reruns.
+  6. Terminate all current ec2 instances running in rapsearch or gsnap autoscaling groups, so that new ones will spawn and grab the updated NCBI indexes
+  7. Deploying the index to the prod tier: same as 4 except `s/staging/prod/`
+  8. After deploying to prod, consider bumping the idseq-dag pipeline version to facilitate reruns.
 
 
 ## Components
