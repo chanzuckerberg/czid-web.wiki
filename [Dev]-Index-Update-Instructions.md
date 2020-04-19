@@ -7,9 +7,9 @@
 
   The next section details the index generation process.
 
-## Step by Step Guide for Index Generation (IDseq Internal)
+## Debugging Guide for Index Generation (IDseq Internal)
 
-  Index generation is fully automated as of 2020-05 in an [AWS state machine](https://us-west-2.console.aws.amazon.com/states/home?region=us-west-2#/statemachines/view/arn:aws:states:us-west-2:732052188396:stateMachine:idseq-prod-index-generation-state-machine). The following is a debugging guide.
+  Index generation is fully automated as of 2020-05 in an [AWS state machine](https://us-west-2.console.aws.amazon.com/states/home?region=us-west-2#/statemachines/view/arn:aws:states:us-west-2:732052188396:stateMachine:idseq-prod-index-generation-state-machine).
 
   _Note:_ As of this writing, success and failure alerts are sent to IDseq internal Slack.
 
