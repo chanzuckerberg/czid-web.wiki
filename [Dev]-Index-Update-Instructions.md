@@ -1,43 +1,75 @@
-## Overview
-  IDseq uses the curated NCBI datasets to build indexes and lookup tables to enable metagenomic analysis as part of the IDseq pipeline. The following datasets are downloaded periodically from NCBI and a one-click index generation process is setup for periodical reference database updates.
+## Background
+  IDseq uses public NCBI datasets to build indexes and lookup tables for metagenomic analysis. The following datasets are downloaded periodically from NCBI for index generation.
    * [**nt.gz**](https://ftp.ncbi.nlm.nih.gov/blast/db/FASTA/nt.gz): (NCBI curated nucleotide database): we use [gsnap](http://research-pub.gene.com/gmap/) to build/search the index from nt.
    * [**nr.gz**](https://ftp.ncbi.nlm.nih.gov/blast/db/FASTA/nr.gz): (NCBI curated protein database): we use [rapsearch2](http://omics.informatics.indiana.edu/mg/RAPSearch2/) to build/search the index from nr.
-   * [**accession2taxid**](https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/accession2taxid): accession(sequence identifier as shown in nt/nr) to taxon id mapping. We build the mapping into a berkeley db table through python shelve.
-   * [**taxdump.tar.gz**](https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz): taxonomy information including the whole NCBI taxonomy information. We build the taxon to lineage mapping into a berkeley db table similar to above.
+   * [**accession2taxid**](https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/accession2taxid): accession (sequence identifier as shown in nt/nr) to taxon ID mapping. We build the mapping into a berkeley db table through python shelve.
+   * [**taxdump.tar.gz**](https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz): taxonomy information including the whole NCBI taxonomy. We build the taxon to lineage mapping into a berkeley db table similar to above.
 
-  The files above are copied automatically by the process [described here](https://github.com/chanzuckerberg/idseq-web/wiki/%5BDev%5D-Index-Update-Instructions#copy-required-data-from-ncbi-to-s3). 
+  The files above are copied automatically by the [script here](https://github.com/chanzuckerberg/idseq/blob/master/workflows/docker-index-generation/download_index_sources.py).
 
-  [View current indexing ec2 instances in auto-scaling groups](https://us-west-2.console.aws.amazon.com/ec2/autoscaling/home?region=us-west-2#AutoScalingGroups:filter=index-;view=instances)
+  The next section details the index generation process.
 
-  The next section details the index update process.
+## Step by Step Guide for Index Generation (IDseq Internal)
 
-## Important Update
+  Index generation is fully automated as of 2020-05 in an [AWS state machine](https://github.com/chanzuckerberg/idseq/pull/73/files). The following is a debugging guide.
 
-- As of this writing, we have switched back to using Berkeley DB instead of SQLite.
-- `2020-02-16`: Ensure that in `alignment_data` **you have LZ4 versions of NR and NT** (`nr.lz4` and `nt.lz4`) to checksum against reference download corruption. Otherwise, there will be unpredictable and hard to debug errors.
+  NOTE: As of this writing, success and failure alerts are sent to IDseq internal Slack.
 
-## Step by Step Guide for Index Update (IDseq Internal)
+  NOTE: It typically takes about two days for all index files to be generated so be patient. The gsnap indexing is typically the slowest.
 
-  1. Make sure you have access to the [idseq](https://github.com/chanzuckerberg/idseq) monorepo and the right AWS credentials for the idseq account
-  2. Find the latest ncbi download datestamp `<DATESTAMP>` by looking at `aws s3 ls s3://idseq-database/ncbi-sources/`
-  3. Kickoff the indexing jobs (one-click index generation): go to the [submit_idseq_update_jobs](https://us-west-2.console.aws.amazon.com/lambda/home?region=us-west-2#/functions/submit_idseq_update_jobs?tab=graph) lambda function. Configure a test event with ``` {"NcbiDate": "<DATESTAMP>" } ``` and click the **Test** button to start the index building. It takes about two days for the index to be generated. The gsnap indexing is typically the slowest. The presence of `s3://idseq-database/alignment_indexes/<DATESTAMP>/nt_k16.tar` typically indicates that the index is done generating.  But to be sure. Please read through the components sections below to make sure all the data is generated. NOTE: if there is an error in a update job and execution halts, you will need to manually terminate the job's ec2 instance to run it again. Monitor the running jobs by tailing the local machine log. For example: `ssh ec2-user@10.131.102.49` and `tail -f /var/log/cloud-init-output.log`.
-`
-  4. Add the `NCBI_DATE` to the [list of index names in the idseq monorepo](https://github.com/chanzuckerberg/idseq/blob/master/workflows/terraform/alignment.tf) for BOTH gsnap and rapsearch2. If there are two names in that file already, remove the oldest when you add yours. Follow the instructions in that repo to deploy. At time of writing that means navigating to the `workflows` directory and for `dev` running `source environment` then `make deploy`, for staging running `source environment.staging` then `make deploy`, and for prod running `source environment.prod` then `make deploy`. Agree to the confirmation prompt from `make deploy`. Soon this will be automated further so this guide may be out of date. Please confirm in that repo. Be sure to deploy to all three environments!
+  1. Make sure you have access to the [idseq](https://github.com/chanzuckerberg/idseq) monorepo and the right AWS credentials for the idseq account.
 
-  5. Deploying the index to the staging tier
-     
-     * Run update_lineage_db on idseq-web: `bin/shell staging " NCBI_DATE=<DATESTAMP> rake update_lineage_db"`. This can take more than an hour.  
+  2. Check the latest set of NCBI downloads by running `aws s3 ls s3://idseq-database/ncbi-sources/`. The successful completion of a set of downloads is signaled by a `done` file. For example, `s3://idseq-database/ncbi-sources/2020-04-16/done`. Notes:
+  * Both dev and prod state machines copy to this dir
+  * The [copy script](https://github.com/chanzuckerberg/idseq/blob/master/workflows/docker-index-generation/download_index_sources.py) will skip copying if an appropriate done file is detected.
 
-     * Run create_alignment_config on idseq-web: `bin/shell staging " NCBI_DATE=<DATESTAMP> rake create_alignment_config"`. This should be take less than a minute. 
+  3. Check that the [cloudwatch event rule](https://us-west-2.console.aws.amazon.com/cloudwatch/home?region=us-west-2#rules:name=every_lunar_month) is enabled and targeting the state machine. Currently this is `every_lunar_month` and `idseq-prod-index-generation-state-machine`.
+
+  4. Check that index generation [state machine](https://us-west-2.console.aws.amazon.com/states/home?region=us-west-2#/statemachines/view/arn:aws:states:us-west-2:732052188396:stateMachine:idseq-prod-index-generation-state-machine) executed successfully. Find any `TaskFailed` in the `Execution event history`. Copy the `LogStreamName` for step 5.
+
+  6. Open the log of the failed task in Cloudwatch. For a batch job task, try searching by the prefix [`idseq-prod-index`](https://us-west-2.console.aws.amazon.com/cloudwatch/home?region=us-west-2#logStream:group=/aws/batch/job;prefix=idseq-prod-index;streamFilter=typeLogStreamPrefix) . NOTE: Our Slack alerts are configured to link to the appropriate log directly.
+
+  7. Try to identify the root cause of the failure from the log. NOTE: the index generation shell scripts are configured to exit on the first failure and to print each command before exiting it (`set -xe`). They are also configured to exit if any part of a piped command errors (`pipefail`).
+
+  8. Check the `stats.txt` files in each output dir for data quality issues. As a final command, each `generate-index-*.sh` script runs [compare_index_files.py](https://github.com/chanzuckerberg/idseq/blob/master/workflows/docker-index-generation/compare_index_files.py) to get stats on its outputs. The stats are stored in a text file in each output dir. You can read them with a command such as `aws s3 cp s3://idseq-database/alignment_data/2020-02-10/alignment_data_files_stats.txt - | less`.
+
+
+## Step by Step Guide for Index Deployment (IDseq Internal)
+
+  Unlike generation, deployment is still a manual process.
+
+  1. Add the latest NCBI date generated by the process above to the [list of index names in the idseq monorepo](https://github.com/chanzuckerberg/idseq/blob/master/workflows/terraform/alignment.tf) for **both** gsnap and rapsearch2. If there are two names in that file already, remove the oldest when you add yours. By having two active dates, runs with the previous configuration can finish uninterrupted. The date for new runs is set in idseq-web, as described below.
+
+  2. Follow the normal instructions in the idseq repo to deploy.
+
+  At time of writing, that means navigating to the `workflows` directory.
+  * For `dev`, run `source environment`
+  * For staging, run `source environment.staging`
+  * For prod, run `source environment.prod`
+
+  Then run `make deploy`. Agree to the confirmation prompt. Soon that step may be automated, so please read the idseq repo docs. Be sure to deploy to all three environments!
+
+  3. Deploying the index to the staging tier
+
+     * <DATESTAMP> is the NCBI date of the latest generated files as above
+
+     * Run update_lineage_db on idseq-web: `bin/shell staging " NCBI_DATE=<DATESTAMP> rake update_lineage_db"`. This can take up to an hour. It will load new lineage info into idseq-web and remove outdated info.
+
+     * Run create_alignment_config on idseq-web: `bin/shell staging " NCBI_DATE=<DATESTAMP> rake create_alignment_config"`. This should be take less than a minute. It sets the index date to use for new runs.
 
      * Update phage list: follow instructions in [taxon_lineage_helper.json](https://github.com/chanzuckerberg/idseq-web/blob/master/app/helpers/taxon_lineage_helper.rb)
-     * Try a variety of samples to test performance
-  6. Terminate all current ec2 instances running in rapsearch or gsnap autoscaling groups, so that new ones will spawn and grab the updated NCBI indexes
-  7. Deploying the index to the prod tier: same as 4 except `s/staging/prod/`
-  8. After deploying to prod, consider bumping the idseq-dag pipeline version to facilitate reruns.
 
+     * Optional: Update the taxon blacklist list: follow instructions in [load_blacklist.rake](https://github.com/chanzuckerberg/idseq-web/blob/master/app/lib/tasks/load_blacklist.rake). NOTE: this instructions may be out of date.
+
+     * Run a variety of samples to sanity check accuracy and performance. Choose samples that you can compare before and after. Note: there is some random noise in results on the same inputs. The pipeline is not purely deterministic.
+
+  4.  Deploy the index to prod tier: Same as 3) except `s/staging/prod/`.
+
+  5.  After deploying to prod, bump the idseq-dag pipeline version to facilitate reruns and avoid any caching issues. See for example https://github.com/chanzuckerberg/idseq-dag/pull/249 .
 
 ## Components
+
+TODO: update all components listed below here, delete unneeded objects
 
 ### Copy Required Data from NCBI to S3
 
@@ -70,7 +102,7 @@
     * `s3://idseq-database/alignment_data/<DATESTAMP>/nr_loc.db`: accession to seqeunce location info in nr
     * `s3://idseq-database/alignment_data/<DATESTAMP>/nt_loc.db`: accession to seqeunce location info in nt
   * The log file of the cloud init script run should also be copied over: `s3://idseq-database/alignment_data/<DATESTAMP>/ACCESSIONS_cloud-init-output.log`
-  
+
 
 ### Build Taxonomy and Lineage Database
 
