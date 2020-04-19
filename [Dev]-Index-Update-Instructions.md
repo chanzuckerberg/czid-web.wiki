@@ -5,13 +5,11 @@
    * [**accession2taxid**](https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/accession2taxid): accession (sequence identifier as shown in nt/nr) to taxon ID mapping. We build the mapping into a berkeley db table through python shelve.
    * [**taxdump.tar.gz**](https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz): taxonomy information including the whole NCBI taxonomy. We build the taxon to lineage mapping into a berkeley db table similar to above.
 
-  The files above are copied automatically by the [script here](https://github.com/chanzuckerberg/idseq/blob/master/workflows/docker-index-generation/download_index_sources.py).
-
   The next section details the index generation process.
 
 ## Step by Step Guide for Index Generation (IDseq Internal)
 
-  Index generation is fully automated as of 2020-05 in an [AWS state machine](https://github.com/chanzuckerberg/idseq/pull/73/files). The following is a debugging guide.
+  Index generation is fully automated as of 2020-05 in an [AWS state machine](https://us-west-2.console.aws.amazon.com/states/home?region=us-west-2#/statemachines/view/arn:aws:states:us-west-2:732052188396:stateMachine:idseq-prod-index-generation-state-machine). The following is a debugging guide.
 
   _Note:_ As of this writing, success and failure alerts are sent to IDseq internal Slack.
 
@@ -76,33 +74,36 @@
 
 ## Components
 
-TODO: update all components listed below here, delete unneeded objects
+### State Machine
+
+  * The components below are all controlled in an [AWS state machine](https://us-west-2.console.aws.amazon.com/states/home?region=us-west-2#/statemachines/view/arn:aws:states:us-west-2:732052188396:stateMachine:idseq-prod-index-generation-state-machine) which succeeds or fails as a whole. The components are hooked up into a DAG of dependencies.
+  * There exists dev and staging versions of the state machine.
+  * The state machine is currently set to run by the `every_lunar_month` [cloudwatch event rule](https://us-west-2.console.aws.amazon.com/cloudwatch/home?region=us-west-2#rules:name=every_lunar_month).
+  * Success and failure alerts are sent to IDseq internal Slack.
+  * The PR that introduced the state machine [is here](https://github.com/chanzuckerberg/idseq/pull/73/files)
 
 ### Copy Required Data from NCBI to S3
 
-  * Copy script on [github](https://github.com/chanzuckerberg/idseq-copy-tool)
-  * The script will run twice a month through the [submit_ncbi_copy_job](https://us-west-2.console.aws.amazon.com/lambda/home?region=us-west-2#/functions/submit_ncbi_copy_job?tab=graph) lambda function and be stored under `s3://idseq-database/ncbi-sources/<DATESTAMP>`
+  * The files above are copied automatically by the [script here](https://github.com/chanzuckerberg/idseq/blob/master/workflows/docker-index-generation/download_index_sources.py).
   * The list of files downloaded are listed in the Overview section
-  * This should be scheduled to run periodically with a [cloudwatch rule](https://us-west-2.console.aws.amazon.com/cloudwatch/home?region=us-west-2#rules:name=ncbi_copy_1st_15th)
 
 ### Build Index from  NT
 
   * This should execute in 24 to 72 hours (took ~51 hrs in Feb 2020).
-  * The index is built with gsnap on **nt** through [a cloud_init script](https://github.com/chanzuckerberg/idseq-infra/blob/master/terraform/envs/staging/index-gsnap/templates/cloud_init.sh.tpl). It could be kicked off as part of the [submit_idseq_update_jobs](https://us-west-2.console.aws.amazon.com/lambda/home?region=us-west-2#/functions/submit_idseq_update_jobs?tab=graph) lambda function mentioned above.
+  * The index is built with gsnap on **nt** through [a bash script](https://github.com/chanzuckerberg/idseq/blob/master/workflows/docker-index-generation/generate-index-gsnap.sh). It could be kicked off as part of the [submit_idseq_update_jobs](https://us-west-2.console.aws.amazon.com/lambda/home?region=us-west-2#/functions/submit_idseq_update_jobs?tab=graph) lambda function mentioned above.
   * `s3://idseq-database/alignment_indexes/<DATESTAMP>/nt_k16.tar` should be generated from this step.
 
-### Build Index from  NR
+### Build Index from NR
 
-  * This should execute in less than 24 hours
-  * The index is built with rapsearch2 on **nr** through [a cloud_init script](https://github.com/chanzuckerberg/idseq-infra/blob/master/terraform/envs/staging/index-rapsearch/templates/cloud_init.sh.tpl). It could be kicked off as part of the [submit_idseq_update_jobs](https://us-west-2.console.aws.amazon.com/lambda/home?region=us-west-2#/functions/submit_idseq_update_jobs?tab=graph) lambda function mentioned above.
+  * This should execute in less than 24 hours.
+  * The index is built with rapsearch2 on **nr** through [a bash script](https://github.com/chanzuckerberg/idseq/blob/master/workflows/docker-index-generation/generate-index-rapsearch2.sh). It could be kicked off as part of the [submit_idseq_update_jobs](https://us-west-2.console.aws.amazon.com/lambda/home?region=us-west-2#/functions/submit_idseq_update_jobs?tab=graph) lambda function mentioned above.
   * `s3://idseq-database/alignment_indexes/<DATESTAMP>/nr_rapsearch[.info]` should be generated from this step.
-  * The log file of the cloud init script run should also be copied over: ``s3://idseq-database/alignment_indexes/<DATESTAMP>/NR_cloud-init-output.log``
 
 
 ### Build accession2taxid Lookup  Table and nt/nr Lookup Table
 
-  * This should execute in less than 24 hours
-  * The accession2taxid lookup table is generated on all the accession2taxid files under `s3://idseq-database/ncbi-sources/<DATESTAMP>/accession2taxid/` through  [a cloud_init script](https://github.com/chanzuckerberg/idseq-infra/blob/master/terraform/envs/staging/index-accessions/templates/cloud_init.sh.tpl). It could be kicked off as part of the [submit_idseq_update_jobs](https://us-west-2.console.aws.amazon.com/lambda/home?region=us-west-2#/functions/submit_idseq_update_jobs?tab=graph) lambda function mentioned above.
+  * This should execute in less than 24 hours.
+  * The accession2taxid lookup table is generated on all the accession2taxid files under `s3://idseq-database/ncbi-sources/<DATESTAMP>/accession2taxid/` through  [a shell script](https://github.com/chanzuckerberg/idseq/blob/master/workflows/docker-index-generation/generate-index-accessions.sh).
   * A number of critical files will be generated through this step including
     * `s3://idseq-database/alignment_data/<DATESTAMP>/accession2taxid.db`: accession to taxid lookup table
     * `s3://idseq-database/alignment_data/<DATESTAMP>/taxid2wgs_accession.db`: taxon to list of whole genome accessions
@@ -113,18 +114,9 @@ TODO: update all components listed below here, delete unneeded objects
 
 ### Build Taxonomy and Lineage Database
 
-  * This should execute in less than 24 hours (less than 1 hr in Feb 2020).
-  * The index is built with gsnap on taxdump.tar.gz  through [a cloud_init script](https://github.com/chanzuckerberg/idseq-infra/blob/master/terraform/envs/staging/index-lineages/templates/cloud_init.sh.tpl). It could be kicked off as part of the [submit_idseq_update_jobs](https://us-west-2.console.aws.amazon.com/lambda/home?region=us-west-2#/functions/submit_idseq_update_jobs?tab=graph) lambda function mentioned above.
+  * This should execute in less than 1 hour.
+  * The index is built with gsnap on taxdump.tar.gz through [a shell script](https://github.com/chanzuckerberg/idseq/blob/master/workflows/docker-index-generation/generate-index-lineages.sh).
   * A number of critical files will be generated including
     * `s3://idseq-database/taxonomy/<DATESTAMP>/taxid-lineages.db`: taxon to lineage lookup table
     * `s3://idseq-database/taxonomy/<DATESTAMP>/deuterostome_taxids.txt`: deuterostome list
     * `s3://idseq-database/taxonomy/<DATESTAMP>/taxid-lineages.csv.gz`: lineage csv used for idseq-web taxon_lineage table
-  * The log file of the cloud init script run should also be copied over: `s3://idseq-database/taxonomy/<DATESTAMP>/LINEAGE_cloud-init-output.log`
-
-### Self-termination mechanisms
-
-  The [submit_idseq_update_jobs](https://us-west-2.console.aws.amazon.com/lambda/home?region=us-west-2#/functions/submit_idseq_update_jobs?tab=graph) lambda function mentioned above will kick off indexing jobs through a cloud init script but it doesn't have a way to terminate the instance once the index is generated. We therefore setup a **cleanup** lambda function [cleanup_index_asg](https://us-west-2.console.aws.amazon.com/lambda/home?region=us-west-2#/functions/cleanup_index_asg?tab=graph) that runs once an hour to scale down instances who are finished with its indexing step.
-
-## Benchmarking
-
-  `Coming soon`
