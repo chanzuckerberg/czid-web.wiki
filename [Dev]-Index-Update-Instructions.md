@@ -58,7 +58,7 @@
 
      * `<DATESTAMP>` is the NCBI date of the latest generated files as above
 
-     * Run `update_lineage_db` script on idseq-web: `bin/shell staging "NCBI_DATE=<DATESTAMP> rake update_lineage_db"`. This can take up to an hour. It will load new lineage info into idseq-web and remove outdated info.
+     * Run `update_lineage_db` script on idseq-web: `bin/shell staging "NCBI_DATE=<DATESTAMP> rake update_lineage_db"`. This can take up to an hour. It will load new lineage info into idseq-web and remove outdated info. It new info won't be used until you run the next step. All the lineage info is versioned.
 
      * Run `create_alignment_config` script on idseq-web: `bin/shell staging " NCBI_DATE=<DATESTAMP> rake create_alignment_config"`. This should be take less than a minute. It sets the index date to use for new runs.
 
