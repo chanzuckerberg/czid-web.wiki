@@ -58,9 +58,12 @@
 
      * `<DATESTAMP>` is the NCBI date of the latest generated files as above
 
-     * Run `update_lineage_db` script on idseq-web: `bin/shell staging "NCBI_DATE=<DATESTAMP> rake update_lineage_db"`. This can take up to an hour. It will load new lineage info into idseq-web and remove outdated info. It new info won't be used until you run the next step. All the lineage info is versioned. _NOTE:_ You can run this step locally first if you like. 
+     * Run `update_lineage_db` script on idseq-web: `bin/shell staging "NCBI_DATE=<DATESTAMP> rake update_lineage_db"`. This should take less than 10 min. It will load new lineage info into idseq-web and remove outdated info. The new info won't be used until you run the next step. All the lineage info is versioned. _NOTE:_ You can run this step locally first if you like.
+       * You may run into an error that says `Only in new_ids`. This is likely caused by taxa that have no rank, which we don't want in IDseq anyway. Double check on NCBI. For example: 
+[Pasteurella](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=745).
 
      * Run `create_alignment_config` script on idseq-web: `bin/shell staging " NCBI_DATE=<DATESTAMP> rake create_alignment_config"`. This should be take less than a minute. It sets the index date to use for new runs. _NOTE:_ You can run this step locally first if you like. 
+
 
      * Update phage list: follow instructions in [taxon_lineage_helper.json](https://github.com/chanzuckerberg/idseq-web/blob/master/app/helpers/taxon_lineage_helper.rb)
 
