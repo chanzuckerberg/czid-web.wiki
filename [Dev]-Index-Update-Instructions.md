@@ -13,7 +13,7 @@
 
   _Note:_ As of this writing, success and failure alerts are sent to IDseq internal Slack.
 
-  _Note:_ It typically takes about two days for all index files to be generated so be patient. The gsnap indexing is typically the slowest. See progress in [cloudwatch](https://us-west-2.console.aws.amazon.com/cloudwatch/home?region=us-west-2#logStream:group=/aws/batch/job;prefix=idseq-prod-index-generation-gsnap;streamFilter=typeLogStreamPrefix).
+  _Note:_ It typically takes about three days for all index files to be generated so be patient. The gsnap indexing is typically the slowest. See progress in [cloudwatch](https://us-west-2.console.aws.amazon.com/cloudwatch/home?region=us-west-2#logStream:group=/aws/batch/job;prefix=idseq-prod-index-generation-gsnap;streamFilter=typeLogStreamPrefix).
 
   1. Make sure you have access to the [idseq](https://github.com/chanzuckerberg/idseq) monorepo and the right AWS credentials for the idseq account.
 
