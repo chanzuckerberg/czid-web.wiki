@@ -26,11 +26,11 @@
 
   4. Check that index generation [state machine](https://us-west-2.console.aws.amazon.com/states/home?region=us-west-2#/statemachines/view/arn:aws:states:us-west-2:732052188396:stateMachine:idseq-prod-index-generation-state-machine) executed successfully. Find any `TaskFailed` in the `Execution event history`. Copy the `LogStreamName` for step 5.
 
-  6. Open the log of the failed task in Cloudwatch. For a batch job task, try searching by the prefix [`idseq-prod-index`](https://us-west-2.console.aws.amazon.com/cloudwatch/home?region=us-west-2#logStream:group=/aws/batch/job;prefix=idseq-prod-index;streamFilter=typeLogStreamPrefix) . _Note:_ Our Slack alerts are configured to link to the appropriate log directly.
+  5. Open the log of the failed task in Cloudwatch. For a batch job task, try searching by the prefix [`idseq-prod-index`](https://us-west-2.console.aws.amazon.com/cloudwatch/home?region=us-west-2#logStream:group=/aws/batch/job;prefix=idseq-prod-index;streamFilter=typeLogStreamPrefix) . _Note:_ Our Slack alerts are configured to link to the appropriate log directly.
 
-  7. Try to identify the root cause of the failure from the log. _Note:_ the index generation shell scripts are configured to exit on the first failure and to print each command before exiting it (`set -xe`). They are also configured to exit if any part of a piped command errors (`pipefail`).
+  6. Try to identify the root cause of the failure from the log. _Note:_ the index generation shell scripts are configured to exit on the first failure and to print each command before exiting it (`set -xe`). They are also configured to exit if any part of a piped command errors (`pipefail`).
 
-  8. Check the `*_stats.txt` file in each output dir for data quality issues. As a final command, each `generate-index-*.sh` script runs [compare_index_files.py](https://github.com/chanzuckerberg/idseq/blob/master/workflows/docker-index-generation/compare_index_files.py) to get stats on its outputs. The stats are stored in a text file in each output dir. You can read them with a command such as `aws s3 cp s3://idseq-database/alignment_data/2020-02-10/alignment_data_files_stats.txt - | less`. The output should look like:
+  7. Check the `*_stats.txt` file in each output dir for data quality issues. As a final command, each `generate-index-*.sh` script runs [compare_index_files.py](https://github.com/chanzuckerberg/idseq/blob/master/workflows/docker-index-generation/compare_index_files.py) to get stats on its outputs. The stats are stored in a text file in each output dir. You can read them with a command such as `aws s3 cp s3://idseq-database/alignment_data/2020-02-10/alignment_data_files_stats.txt - | less`. The output should look like:
 ```
   FILENAME                                      2020-02-10      2020-02-03          % DIFF
   accession2taxid.db                                 64 GB           64 GB            0.0%
@@ -40,7 +40,7 @@
   ...
 ```
   
-  9. Re-run any batch job as needed to avoid the cost of re-running the whole state machine. Create a [new batch job](https://us-west-2.console.aws.amazon.com/batch/home?region=us-west-2#/jobs/new) and fill in the appropriate job queue and job definition. They should all start with `idseq-prod-index-generation`. You can get the values from `Step Details` of the state machine. 
+  8. Re-run any batch job as needed to avoid the cost of re-running the whole state machine. Create a [new batch job](https://us-west-2.console.aws.amazon.com/batch/home?region=us-west-2#/jobs/new) and fill in the appropriate job queue and job definition. They should all start with `idseq-prod-index-generation`. You can get the values from `Step Details` of the state machine. 
 
 ## Step by Step Guide for Index Deployment (IDseq Internal)
 
