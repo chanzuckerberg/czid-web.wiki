@@ -39,6 +39,7 @@
   accession2taxid_wgs.gz                            483 KB          468 KB            3.1%
   ...
 ```
+  
   9. Re-run any batch job as needed to avoid the cost of re-running the whole state machine. Create a [new batch job](https://us-west-2.console.aws.amazon.com/batch/home?region=us-west-2#/jobs/new) and fill in the appropriate job queue and job definition. They should all start with `idseq-prod-index-generation`. You can get the values from `Step Details` of the state machine. 
 
 ## Step by Step Guide for Index Deployment (IDseq Internal)
