@@ -40,6 +40,8 @@ To get a local `development` instance running on a Mac OS X computer:
 
 Everything you need to get started should be in `./bin/setup-macos` (or `.bin/setup-ubuntu`). If there's anything missing, please edit and submit a pull request.
 
+To be able to login to the local, staging, and production versions of IDseq, request Auth0 IDseq admin accounts for dev, staging, and production. (David/Jonathan)
+
 ## Populating the database
 ### Caveats
 Note: that this requires the proper ssh config to access the deployed versions of the site. Set up [blessclient](https://github.com/chanzuckerberg/blessclient) with the `blessconfig.yml` in idseq-infra.   For CZI deployment, instructions are here:  https://wiki.czi.team/display/SI/Accessing+AWS+Resources+through+BLESS
