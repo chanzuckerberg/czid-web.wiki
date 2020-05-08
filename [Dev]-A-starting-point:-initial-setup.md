@@ -5,6 +5,24 @@ For a Mac OS X computer, you'll need to install some additional software in orde
 - Install ruby via homebrew with the command `brew install ruby`. While Mac OS X ships with ruby, it is an older version that can't be properly updated; you'll especially run into problems with `bundler`. Make sure to update your `$PATH` to use this version of ruby.
 - Install Docker Desktop, available from [https://www.docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop).
 
+## Configuring your AWS CLI
+
+- See instructions [on the CZI Wiki](https://wiki.czi.team/display/SI/AWS+at+CZI)
+- Test by running a command such as `aws s3 ls`.
+
+## Configuring Bless
+- See instructions [on the CZI Wiki](https://wiki.czi.team/display/SI/blessclient)
+- When generating an ssh key, don't enter a passphrase when prompted - blessclient cannot currently read encrypted ssh keys.
+
+## Configuring environment variables
+Once you set up the above, you'll have to set a couple environmental variables to begin development. Add the following to your shell's rc file (`~/.zshrc` for ZSH, `~/.bashrc` for Bash), setting the variables to the values in your AWS config:
+```
+export AWS_ACCOUNT_ID=insertaccountid
+export AWS_REGION="aws-region-in-quotes"
+export DEPLOYMENT_ENVIRONMENT="dev"
+```
+Make sure you either `source` the file after doing this or open up a new shell before continuing to make sure the variables are set.
+
 ## Setup
 
 To get a local `development` instance running on a Mac OS X computer:
@@ -21,15 +39,6 @@ To get a local `development` instance running on a Mac OS X computer:
 1. Then open `http://localhost:3000` in your browser.
 
 Everything you need to get started should be in `./bin/setup-macos` (or `.bin/setup-ubuntu`). If there's anything missing, please edit and submit a pull request.
-
-## Configuring your AWS CLI
-
-- See instructions [on the CZI Wiki](https://wiki.czi.team/display/SI/AWS+at+CZI)
-- Test by running a command such as `aws s3 ls`.
-
-## Configuring Bless
-- See instructions [on the CZI Wiki](https://wiki.czi.team/display/SI/blessclient)
-- When generating an ssh key, don't enter a passphrase when prompted - blessclient cannot currently read encrypted ssh keys.
 
 ## Populating the database
 ### Caveats
