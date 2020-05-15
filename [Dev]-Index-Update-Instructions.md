@@ -68,6 +68,8 @@
 
      * Update phage list: follow instructions in [taxon_lineage_helper.json](https://github.com/chanzuckerberg/idseq-web/blob/master/app/helpers/taxon_lineage_helper.rb)
 
+     * Update [default config in AWS](https://us-west-2.console.aws.amazon.com/systems-manager/parameters/?region=us-west-2#list_parameter_filters=Name:Contains:ALIGNMENT_CONFIG_DEFAULT_NAME) and [restart ECS web task](https://us-west-2.console.aws.amazon.com/ecs/home?region=us-west-2#/clusters/staging/services/idseq-staging-web/tasks) or re-deploy idseq-web.
+
      * Run a variety of samples to sanity check accuracy and performance. Choose samples that you can compare before and after. _Note:_ there is some random noise in results on the same inputs. The pipeline is not purely deterministic.
 
   4.  Deploy the index to prod tier: Same as 3) except `s/staging/prod/`.
