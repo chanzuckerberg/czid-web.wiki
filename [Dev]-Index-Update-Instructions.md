@@ -68,8 +68,6 @@
 
      * Update phage list: follow instructions in [taxon_lineage_helper.json](https://github.com/chanzuckerberg/idseq-web/blob/master/app/helpers/taxon_lineage_helper.rb)
 
-     * Optional: Update the taxon blacklist list: follow instructions in [load_blacklist.rake](https://github.com/chanzuckerberg/idseq-web/tree/master/lib/tasks/load_blacklist.rake). _Note:_ these instructions may be out of date.
-
      * Run a variety of samples to sanity check accuracy and performance. Choose samples that you can compare before and after. _Note:_ there is some random noise in results on the same inputs. The pipeline is not purely deterministic.
 
   4.  Deploy the index to prod tier: Same as 3) except `s/staging/prod/`.
