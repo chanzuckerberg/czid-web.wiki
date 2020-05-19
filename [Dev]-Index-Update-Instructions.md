@@ -63,7 +63,7 @@
        * You may run into an error that says `Only in new_ids`. This is likely caused by taxa that have no rank, which we don't want in IDseq anyway. Double check on NCBI. For example: 
 [Pasteurella](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=745). Then you can run with `noverify` option.
 
-     * Run `create_alignment_config` script on idseq-web: `bin/shell staging " NCBI_DATE=<DATESTAMP> rake create_alignment_config"`. This should be take less than a minute. It sets the index date to use for new runs, and it will validate that all the files expected index files exist in s3. _NOTE:_ You can run this step locally first if you like. 
+     * Run `create_alignment_config` script on idseq-web: `bin/shell staging " NCBI_DATE=<DATESTAMP> rake create_alignment_config"`. This should be take less than a minute. It sets the index date to use for new runs, and it will validate that all the files expected index files exist in s3. _NOTE:_ You can run this step locally first if you like. You should also run it in the `sandbox` environment, because that's where new developers populate their local database from during initial setup, and having the correct AlignmentConfig is crucial for being able to run samples in the local environment.
 
 
      * Update phage list: follow instructions in [taxon_lineage_helper.json](https://github.com/chanzuckerberg/idseq-web/blob/master/app/helpers/taxon_lineage_helper.rb)
