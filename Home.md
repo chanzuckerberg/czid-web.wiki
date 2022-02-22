@@ -1,1 +1,1 @@
-Welcome to the idseq-web wiki! Please navigate using the right sidebar ➡
+Welcome to the czid-web wiki! Please navigate using the right sidebar ➡
